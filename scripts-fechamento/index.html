@@ -77,10 +77,10 @@ footer{max-width:560px;width:100%;margin:0 auto;padding:0 20px 28px;color:var(--
 (function(){
 'use strict';
 var CFG = {"icp": "ICP 2", "material": "fechamento", "agenda": "https://cal.com/omateus-batistaa-792y5c/diagnostico-20min", "isca": "material com 100 scripts pra fechar plano de tratamento", "nome": ["100 scripts", "pra fechar plano de tratamento"], "qs": [{"id": "e1", "q": "Fechar mais plano de tratamento com o paciente que já chega ajudaria a clínica hoje?", "ops": [{"t": "Sim, ajudaria", "v": "s"}, {"t": "Hoje não", "v": "n"}]}, {"id": "contato"}, {"id": "l1", "q": "Quem responde o WhatsApp da clínica?", "ops": [{"t": "Eu mesma(o)", "v": "eu"}, {"t": "Uma secretária que também cuida do administrativo", "v": "adm"}, {"t": "Uma pessoa só pro atendimento", "v": "ded"}, {"t": "Mais de uma pessoa", "v": "time"}]}, {"id": "d1", "q": "Quando o paciente recebe o valor do plano de tratamento, o que mais acontece?", "ops": [{"t": "Diz que vai pensar e some", "v": "some"}, {"t": "Pede desconto", "v": "desc"}, {"t": "Fecha só uma parte", "v": "parte"}, {"t": "Fecha o plano inteiro", "v": "fecha"}]}, {"id": "a1", "q": "Quanto a clínica faturou no mês passado?", "ops": [{"t": "Até R$ 30 mil", "v": 1}, {"t": "De R$ 30 mil a R$ 50 mil", "v": 2}, {"t": "De R$ 50 mil a R$ 100 mil", "v": 3}, {"t": "Acima de R$ 100 mil", "v": 4}]}], "regra": [{"id": "l1", "nao": "eu"}, {"id": "a1", "min": 3}]};
-var API = {url:'https://server.wertx.com.br/public/v1/leads/upsert', key:''};
+var API = {url:'https://wertx.app.n8n.cloud/webhook/82a086ae-9642-4ee4-90c9-1ba941f7fc8b', ativo:true};
 var S = {step:0, ans:{}, nome:'', fone:'', erro:'', envio:false, fim:null};
 var tela = document.getElementById('tela');
-if (!API.key) document.getElementById('teste').hidden = false;
+if (!API.ativo) document.getElementById('teste').hidden = false;
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function primeiro(){ return S.nome ? S.nome.trim().split(/\s+/)[0] : ''; }
@@ -106,9 +106,11 @@ function enviar(){
   var respostas = {};
   CFG.qs.forEach(function(q){ if (q.ops) respostas[q.q] = textoDe(q.id); });
   var dados = {nome:S.nome.trim(), telefone:'55'+digitos(S.fone), icp:CFG.icp, material:CFG.material, qualificado:qualificado(), respostas:respostas, pagina:location.origin+location.pathname};
-  if (!API.key) return Promise.resolve(false);
-  return fetch(API.url, {method:'POST', headers:{'content-type':'application/json','x-api-key':API.key}, body:JSON.stringify(dados)})
-    .then(function(r){ return r.ok; }).catch(function(){ return false; });
+  if (!API.ativo) return Promise.resolve(false);
+  var ctl = window.AbortController ? new AbortController() : null;
+  var limite = setTimeout(function(){ if (ctl) ctl.abort(); }, 8000);
+  return fetch(API.url, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(dados), signal: ctl ? ctl.signal : undefined})
+    .then(function(r){ clearTimeout(limite); return r.ok; }).catch(function(){ clearTimeout(limite); return false; });
 }
 
 function telaPergunta(){
