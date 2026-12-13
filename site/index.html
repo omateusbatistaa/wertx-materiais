@@ -159,7 +159,10 @@ p{margin:0}
 .dep.tocando .dep-play{display:none}
 .dep h3{font-size:21px}
 .dep .papel{color:var(--muted);font-size:15px}
-.dep .res{font-weight:700;font-size:15.5px;color:var(--blue);margin-top:4px;max-width:300px}
+.dep .res{font-weight:500;font-size:15px;color:var(--ink-2);margin-top:6px;max-width:290px}
+.dep-num{display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 10px}
+.dep-num b{font-family:var(--display);font-weight:800;font-size:clamp(52px,5.4vw,72px);line-height:.95;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dep-num span{font-weight:700;font-size:16px;color:var(--blue);max-width:240px;line-height:1.3}
 
 /* ---------- números ---------- */
 .numeros{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
@@ -324,14 +327,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .plano-nota{text-align:center;color:var(--muted);font-size:15px;margin-top:22px}
 
 /* ---------- cases ---------- */
-.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0 auto;align-items:start}
+.cases{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 28px;margin:0 auto;align-items:flex-start}
+.case{width:290px;margin:0}
+.case figcaption{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.case-num{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:6px}
+.case figcaption span{color:var(--ink-2);font-size:15.5px;line-height:1.45}
 .case{display:flex;flex-direction:column;gap:14px}
 .case-tela{border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px rgba(14,18,32,.10);transition:transform .4s var(--ease)}
 .case:nth-child(odd) .case-tela{transform:rotate(-1.5deg)}
 .case:nth-child(even) .case-tela{transform:rotate(1.5deg)}
 .case:hover .case-tela{transform:rotate(0) scale(1.02)}
 .case-tela img{width:100%;height:auto}
-.case p{color:var(--ink-2);font-size:16px;text-align:center}
 .legal{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
 
 /* ---------- diferenciais (bento) ---------- */
@@ -454,7 +460,6 @@ main,header,footer{position:relative;z-index:1}
   .planos{grid-template-columns:1fr}
   .calc{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr 1fr}
-  .cases{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
   .b1{grid-column:span 2}.b2,.b3,.b4,.b5{grid-column:span 1}
   .pipe{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}
   .pipe-linha,.pipe-fluxo{display:none}
@@ -472,8 +477,10 @@ main,header,footer{position:relative;z-index:1}
   .garg{min-height:0}
   .mitos{grid-template-columns:1fr}
   .lista-muda,.beneficios,.direto{grid-template-columns:1fr}
-  .cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
-  .case p{font-size:14px}
+  .cases{gap:28px 14px}
+  .case{width:calc(50% - 7px)}
+  .case-num{font-size:28px}
+  .case figcaption span{font-size:13.5px}
   .numeros{grid-template-columns:1fr 1fr}
   .num{padding:30px 14px}
   .bento{grid-template-columns:1fr}
@@ -569,18 +576,22 @@ main,header,footer{position:relative;z-index:1}
       <div class="deps">
         <article class="dep rv">
           <div class="dep-video"><video src="../assets/lp-dep-pedro.mp4" poster="../assets/lp-dep-pedro.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo do Dr. Pedro Sátiro"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
-          <h3>Dr. Pedro Sátiro</h3><p class="papel">Cirurgião-dentista, Clínica Horus</p><p class="res">Em 15 dias dobrou o faturamento e quase triplicou o retorno do que investiu</p>
+          <div class="dep-num"><b>2x</b><span>o faturamento em 15 dias</span></div>
+          <h3>Dr. Pedro Sátiro</h3><p class="papel">Cirurgião-dentista, Clínica Horus</p><p class="res">E quase triplicou o retorno do que investiu</p>
         </article>
         <article class="dep rv">
           <div class="dep-video"><video src="../assets/lp-dep-ely.mp4" poster="../assets/lp-dep-ely.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo da Dra. Ely"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
-          <h3>Dra. Ely</h3><p class="papel">Cirurgiã-dentista</p><p class="res">Dobrou o faturamento em 12 dias e bateu recorde</p>
+          <div class="dep-num"><b>2x</b><span>o faturamento em 12 dias</span></div>
+          <h3>Dra. Ely</h3><p class="papel">Cirurgiã-dentista</p><p class="res">E bateu recorde de faturamento</p>
         </article>
         <article class="dep rv">
           <div class="dep-video"><video src="../assets/lp-dep-verciany.mp4" poster="../assets/lp-dep-verciany.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo de Verciany Silveira"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
-          <h3>Verciany Silveira</h3><p class="papel">Psicóloga</p><p class="res">Faturamento 5 vezes maior desde que começou com a Wertx</p>
+          <div class="dep-num"><b>5x</b><span>o faturamento desde que começou</span></div>
+          <h3>Verciany Silveira</h3><p class="papel">Psicóloga</p><p class="res">Ajustou valores, comercial e marketing com a Wertx</p>
         </article>
         <article class="dep rv">
           <div class="dep-video"><video src="../assets/lp-dep-marcel.mp4" poster="../assets/lp-dep-marcel.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo do Dr. Marcel"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
+          <div class="dep-num"><b>131</b><span>leads em um mês no consultório</span></div>
           <h3>Dr. Marcel</h3><p class="papel">Ortopedista</p><p class="res">Mais consultas e cirurgias no particular e ticket médio maior</p>
         </article>
       </div>
@@ -789,10 +800,11 @@ main,header,footer{position:relative;z-index:1}
     <div class="wrap">
       <div class="cab rv"><span class="tag">Cases</span><h2>O que os clientes mandam no grupo</h2></div>
       <div class="cases">
-        <figure class="case rv"><div class="case-tela"><img src="img/print-marcel.jpg" alt="Print de WhatsApp: no consultório do Dr. Marcel chegaram 131 leads em julho, 30 consultas agendadas e 6 cirurgias de R$ 12.500 a R$ 15.000 a realizar" width="512" height="776" loading="lazy"></div><p>Consultório do Dr. Marcel em julho: 131 leads, 30 consultas agendadas e 6 cirurgias de R$ 12,5 mil a R$ 15 mil a realizar.</p></figure>
-        <figure class="case rv"><div class="case-tela"><img src="img/print-verciany.jpg" alt="Print de WhatsApp em que a Verciany conta que já está com 5 pacientes novos que chegaram pelo Instagram" width="486" height="832" loading="lazy"></div><p>Verciany conta que já está com 5 pacientes novos que chegaram pelo Instagram.</p></figure>
-        <figure class="case rv"><div class="case-tela"><img src="../assets/depoimento-carol.jpg" alt="Print de WhatsApp em que a Carol conta que, depois da aula de vendas da consultoria, passou a fechar o plano de tratamento que o paciente precisa" width="506" height="814" loading="lazy"></div><p>Carol passou a apresentar planos de tratamento depois da aula de vendas.</p></figure>
-        <figure class="case rv"><div class="case-tela"><img src="../assets/depoimento-protocolo.jpg" alt="Print de WhatsApp de uma cliente mostrando um orçamento de protocolo de R$ 17 mil fechado" width="476" height="760" loading="lazy"></div><p>Um protocolo de R$ 17 mil compartilhado no grupo.</p></figure>
+        <figure class="case rv"><div class="case-tela"><img src="img/print-marcel.jpg" alt="Print de WhatsApp: no consultório do Dr. Marcel chegaram 131 leads em julho, 30 consultas agendadas e 6 cirurgias de R$ 12.500 a R$ 15.000 a realizar" width="512" height="776" loading="lazy"></div><figcaption><b class="case-num">131 leads</b><span>No consultório do Dr. Marcel em julho, com 30 consultas agendadas e 6 cirurgias de R$ 12,5 mil a R$ 15 mil a realizar.</span></figcaption></figure>
+        <figure class="case rv"><div class="case-tela"><img src="img/print-25mil.jpg" alt="Print do grupo de clientes da Wertx comemorando o resultado de outubro de uma cliente, com o telefone de quem comentou borrado" width="379" height="819" loading="lazy"></div><figcaption><b class="case-num">R$ 25 mil</b><span>A mais no faturamento de uma doutora no primeiro mês testando um canal de aquisição novo.</span></figcaption></figure>
+        <figure class="case rv"><div class="case-tela"><img src="img/print-verciany.jpg" alt="Print de WhatsApp em que a Verciany conta que já está com 5 pacientes novos que chegaram pelo Instagram" width="486" height="832" loading="lazy"></div><figcaption><b class="case-num">5 pacientes</b><span>Novos pela procura no Instagram, contou a Verciany no grupo.</span></figcaption></figure>
+        <figure class="case rv"><div class="case-tela"><img src="../assets/depoimento-protocolo.jpg" alt="Print de WhatsApp de uma cliente mostrando um orçamento de protocolo de R$ 17 mil fechado" width="476" height="760" loading="lazy"></div><figcaption><b class="case-num">R$ 17 mil</b><span>Em um único protocolo, compartilhado por uma doutora no grupo.</span></figcaption></figure>
+        <figure class="case rv"><div class="case-tela"><img src="../assets/depoimento-carol.jpg" alt="Print de WhatsApp em que a Carol conta que, depois da aula de vendas da consultoria, passou a fechar o plano de tratamento que o paciente precisa" width="506" height="814" loading="lazy"></div><figcaption><b class="case-num">1º mês</b><span>Carol passou a fechar planos de tratamento completos depois da aula de vendas.</span></figcaption></figure>
       </div>
       <p class="legal">Relatos de clientes da consultoria Wertx. Resultados variam de acordo com cada consultório e não são garantia de resultado.</p>
     </div>
