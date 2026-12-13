@@ -148,7 +148,7 @@ p{margin:0}
 @keyframes roda{to{transform:translateX(-50%)}}
 
 /* ---------- depoimentos em vídeo ---------- */
-.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.deps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
 .dep{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .dep-video{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#0b0f1a;box-shadow:0 30px 60px rgba(14,18,32,.18);margin-bottom:14px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .dep-video:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 40px 80px rgba(14,18,32,.24)}
@@ -157,7 +157,7 @@ p{margin:0}
 @keyframes pulso-b{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}80%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 .dep-play svg{width:14px;height:14px}
 .dep.tocando .dep-play{display:none}
-.dep h3{font-size:22px}
+.dep h3{font-size:21px}
 .dep .papel{color:var(--muted);font-size:15px}
 .dep .res{font-weight:700;font-size:15.5px;color:var(--blue);margin-top:4px;max-width:300px}
 
@@ -324,11 +324,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .plano-nota{text-align:center;color:var(--muted);font-size:15px;margin-top:22px}
 
 /* ---------- cases ---------- */
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center;gap:40px;margin:0 auto}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0 auto;align-items:start}
 .case{display:flex;flex-direction:column;gap:14px}
 .case-tela{border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px rgba(14,18,32,.10);transition:transform .4s var(--ease)}
-.case:nth-child(1) .case-tela{transform:rotate(-1.5deg)}
-.case:nth-child(2) .case-tela{transform:rotate(1.5deg)}
+.case:nth-child(odd) .case-tela{transform:rotate(-1.5deg)}
+.case:nth-child(even) .case-tela{transform:rotate(1.5deg)}
 .case:hover .case-tela{transform:rotate(0) scale(1.02)}
 .case-tela img{width:100%;height:auto}
 .case p{color:var(--ink-2);font-size:16px;text-align:center}
@@ -448,12 +448,13 @@ main,header,footer{position:relative;z-index:1}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .palco{--h:560px}
   .c1{left:0}.c2{right:0}.mini-crm{left:0}
-  .deps{grid-template-columns:1fr;gap:56px}
+  .deps{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}
   .fund{grid-template-columns:1fr;gap:36px}
   .fund-foto{max-width:460px}
   .planos{grid-template-columns:1fr}
   .calc{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr 1fr}
+  .cases{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
   .b1{grid-column:span 2}.b2,.b3,.b4,.b5{grid-column:span 1}
   .pipe{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}
   .pipe-linha,.pipe-fluxo{display:none}
@@ -467,10 +468,12 @@ main,header,footer{position:relative;z-index:1}
   .wrap{padding:0 18px}
   .cab{margin-bottom:40px}
   .gargalos{grid-template-columns:1fr}
+  .deps{grid-template-columns:1fr;gap:56px}
   .garg{min-height:0}
   .mitos{grid-template-columns:1fr}
   .lista-muda,.beneficios,.direto{grid-template-columns:1fr}
-  .cases{grid-template-columns:minmax(0,300px)}
+  .cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+  .case p{font-size:14px}
   .numeros{grid-template-columns:1fr 1fr}
   .num{padding:30px 14px}
   .bento{grid-template-columns:1fr}
@@ -565,16 +568,20 @@ main,header,footer{position:relative;z-index:1}
       <div class="cab rv"><span class="tag">Depoimentos</span><h2>Quem já colocou o método pra rodar</h2><p>Toque no vídeo pra ouvir cada relato.</p></div>
       <div class="deps">
         <article class="dep rv">
-          <div class="dep-video"><video src="../assets/depoimento-pedro.mp4" poster="../assets/depoimento-pedro-capa.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo do Dr. Pedro Sátiro"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
-          <h3>Dr. Pedro Sátiro</h3><p class="papel">Dentista, Clínica Horus</p><p class="res">Mais procura de pacientes e quase o triplo do que investiu</p>
+          <div class="dep-video"><video src="../assets/lp-dep-pedro.mp4" poster="../assets/lp-dep-pedro.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo do Dr. Pedro Sátiro"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
+          <h3>Dr. Pedro Sátiro</h3><p class="papel">Cirurgião-dentista, Clínica Horus</p><p class="res">Em 15 dias dobrou o faturamento e quase triplicou o retorno do que investiu</p>
         </article>
         <article class="dep rv">
-          <div class="dep-video"><video src="../assets/depoimento-marcel.mp4" poster="../assets/depoimento-marcel-capa.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo do Dr. Marcel"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
-          <h3>Dr. Marcel</h3><p class="papel">Ortopedista</p><p class="res">Mais consultas e cirurgias no consultório particular</p>
+          <div class="dep-video"><video src="../assets/lp-dep-ely.mp4" poster="../assets/lp-dep-ely.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo da Dra. Ely"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
+          <h3>Dra. Ely</h3><p class="papel">Cirurgiã-dentista</p><p class="res">Dobrou o faturamento em 12 dias e bateu recorde</p>
         </article>
         <article class="dep rv">
-          <div class="dep-video"><video src="../assets/depoimento-verciany.mp4" poster="../assets/depoimento-verciany-capa.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo de Verciany Silveira"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
-          <h3>Verciany Silveira</h3><p class="papel">Psicologia</p><p class="res">Ajustou valores, comercial e marketing</p>
+          <div class="dep-video"><video src="../assets/lp-dep-verciany.mp4" poster="../assets/lp-dep-verciany.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo de Verciany Silveira"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
+          <h3>Verciany Silveira</h3><p class="papel">Psicóloga</p><p class="res">Faturamento 5 vezes maior desde que começou com a Wertx</p>
+        </article>
+        <article class="dep rv">
+          <div class="dep-video"><video src="../assets/lp-dep-marcel.mp4" poster="../assets/lp-dep-marcel.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo do Dr. Marcel"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
+          <h3>Dr. Marcel</h3><p class="papel">Ortopedista</p><p class="res">Mais consultas e cirurgias no particular e ticket médio maior</p>
         </article>
       </div>
     </div>
@@ -782,6 +789,8 @@ main,header,footer{position:relative;z-index:1}
     <div class="wrap">
       <div class="cab rv"><span class="tag">Cases</span><h2>O que os clientes mandam no grupo</h2></div>
       <div class="cases">
+        <figure class="case rv"><div class="case-tela"><img src="img/print-marcel.jpg" alt="Print de WhatsApp: no consultório do Dr. Marcel chegaram 131 leads em julho, 30 consultas agendadas e 6 cirurgias de R$ 12.500 a R$ 15.000 a realizar" width="512" height="776" loading="lazy"></div><p>Consultório do Dr. Marcel em julho: 131 leads, 30 consultas agendadas e 6 cirurgias de R$ 12,5 mil a R$ 15 mil a realizar.</p></figure>
+        <figure class="case rv"><div class="case-tela"><img src="img/print-verciany.jpg" alt="Print de WhatsApp em que a Verciany conta que já está com 5 pacientes novos que chegaram pelo Instagram" width="486" height="832" loading="lazy"></div><p>Verciany conta que já está com 5 pacientes novos que chegaram pelo Instagram.</p></figure>
         <figure class="case rv"><div class="case-tela"><img src="../assets/depoimento-carol.jpg" alt="Print de WhatsApp em que a Carol conta que, depois da aula de vendas da consultoria, passou a fechar o plano de tratamento que o paciente precisa" width="506" height="814" loading="lazy"></div><p>Carol passou a apresentar planos de tratamento depois da aula de vendas.</p></figure>
         <figure class="case rv"><div class="case-tela"><img src="../assets/depoimento-protocolo.jpg" alt="Print de WhatsApp de uma cliente mostrando um orçamento de protocolo de R$ 17 mil fechado" width="476" height="760" loading="lazy"></div><p>Um protocolo de R$ 17 mil compartilhado no grupo.</p></figure>
       </div>
@@ -833,7 +842,7 @@ main,header,footer{position:relative;z-index:1}
   <div class="wrap">
     <div class="rodape">
       <div><img src="img/logo-branca.png" alt="Wertx" width="102" height="26"><p>Estrutura comercial, treinamento e aquisição para consultórios e clínicas da área da saúde.</p></div>
-      <nav aria-label="Rodapé"><a href="#resultados">Resultados</a><a href="#metodo">Método</a><a href="#fundador">Fundador</a><a href="#solucoes">Soluções</a><a href="https://www.instagram.com/omateusbatistaa/" rel="noopener">Instagram</a></nav>
+      <nav aria-label="Rodapé"><a href="#resultados">Resultados</a><a href="#metodo">Método</a><a href="#fundador">Fundador</a><a href="#solucoes">Soluções</a><a href="https://www.instagram.com/omateusalmd/" rel="noopener">Instagram</a></nav>
     </div>
     <p class="copy">© <span id="ano">2026</span> Wertx. Todos os direitos reservados.</p>
   </div>
@@ -922,6 +931,12 @@ if (!movRed && !toque){
   document.addEventListener('mouseleave', function(){ document.body.classList.remove('mouse'); });
 }
 
+/* ===== só um vídeo com som por vez ===== */
+document.addEventListener('play', function(e){
+  var t = e.target; if (!t || t.tagName !== 'VIDEO' || t.muted) return;
+  Array.prototype.forEach.call(document.querySelectorAll('video'), function(o){ if (o !== t && !o.paused && !(o.id === 'vsl' && o.muted)) o.pause(); });
+}, true);
+
 /* ===== VSL do topo ===== */
 (function(){
   var v = document.getElementById('vsl'), b = document.getElementById('vsl-som'); if (!v) return;
@@ -930,6 +945,7 @@ if (!movRed && !toque){
   b.addEventListener('click', function(){
     palco.classList.add('som');
     Array.prototype.forEach.call(palco.querySelectorAll('[data-prof]'), function(c){ c.style.transform = ''; });
+    Array.prototype.forEach.call(document.querySelectorAll('.dep video'), function(ov){ ov.pause(); });
     v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; b.remove();
     var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
   });
@@ -1000,11 +1016,13 @@ function ativaAgenda(){ var a = document.getElementById('agenda-viva'); if (!a |
 Array.prototype.forEach.call(document.querySelectorAll('.dep'), function(d){
   var v = d.querySelector('video'), b = d.querySelector('.dep-play'), caixa = d.querySelector('.dep-video');
   if (!toque && !movRed){
-    caixa.addEventListener('mouseenter', function(){ if (!d.classList.contains('tocando')){ v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); } });
+    caixa.addEventListener('mouseenter', function(){ if (!d.classList.contains('tocando') && !document.querySelector('.dep.tocando') && !palco.classList.contains('som')){ v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); } });
     caixa.addEventListener('mouseleave', function(){ if (!d.classList.contains('tocando')){ v.pause(); } });
   }
   b.addEventListener('click', function(){
     Array.prototype.forEach.call(document.querySelectorAll('.dep.tocando'), function(o){ if (o !== d){ var ov = o.querySelector('video'); ov.pause(); ov.muted = true; ov.controls = false; o.classList.remove('tocando'); } });
+    Array.prototype.forEach.call(document.querySelectorAll('.dep:not(.tocando) video'), function(ov){ if (ov !== v) ov.pause(); });
+    var vt = document.getElementById('vsl'); if (vt && !vt.muted) vt.pause();
     d.classList.add('tocando'); v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; var p = v.play(); if (p && p.catch) p.catch(function(){});
   });
 });
@@ -1169,7 +1187,7 @@ function desenha(){
     h = '<div class="f-passo f-ok"><span class="check">'+IC_OK+'</span><h2 id="f-titulo">Pronto, '+esc(S.nome.trim().split(' ')[0])+'! Agora escolha o seu horário</h2><p class="ajuda">O diagnóstico é uma ligação de 20 minutos com o Mateus. Você sai com os primeiros direcionamentos pro seu consultório.</p><a class="btn" href="'+esc(link)+'">Escolher horário <span class="seta" aria-hidden="true">→</span></a></div>';
   } else if (S.fim === 'simples'){
     fBarra.style.width = '100%';
-    h = '<div class="f-passo f-ok"><span class="check">'+IC_OK+'</span><h2 id="f-titulo">Recebemos as suas respostas, '+esc(S.nome.trim().split(' ')[0])+'</h2><p class="ajuda">O time da Wertx vai olhar o seu caso e falar com você pelo WhatsApp. Enquanto isso, veja o conteúdo do Mateus no Instagram.</p><a class="btn claro" href="https://www.instagram.com/omateusbatistaa/" rel="noopener">Ver o Instagram</a></div>';
+    h = '<div class="f-passo f-ok"><span class="check">'+IC_OK+'</span><h2 id="f-titulo">Recebemos as suas respostas, '+esc(S.nome.trim().split(' ')[0])+'</h2><p class="ajuda">O time da Wertx vai olhar o seu caso e falar com você pelo WhatsApp. Enquanto isso, veja o conteúdo do Mateus no Instagram.</p><a class="btn claro" href="https://www.instagram.com/omateusalmd/" rel="noopener">Ver o Instagram</a></div>';
   } else {
     var q = CFG.qs[S.step]; fBarra.style.width = Math.round(S.step/total*100 + 100/total*.4)+'%';
     h = '<div class="f-passo">';
