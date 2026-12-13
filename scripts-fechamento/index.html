@@ -64,7 +64,7 @@ h2{font-size:22px;line-height:1.2;font-weight:700}
 .link{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--muted);font-size:15px;font-weight:600;text-decoration:underline}
 .foot{color:var(--muted);font-size:13px}
 .legal{color:var(--muted);font-size:12.5px;line-height:1.45}
-.gift{background:var(--soft);border:1.5px solid var(--edge);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.vsl{position:relative;width:100%;max-width:280px;margin:2px auto 0;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b0f1a}.vsl video{width:100%;height:100%;object-fit:cover;display:block}.vsl .som{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(10,14,26,.72);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 15px var(--body,inherit);white-space:nowrap;cursor:pointer}.gift{background:var(--soft);border:1.5px solid var(--edge);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .gift b{font-family:var(--display);font-size:19px;letter-spacing:-.01em}
 .gift span{color:var(--muted);font-size:16px}
 footer{max-width:560px;width:100%;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:12.5px}
@@ -148,6 +148,7 @@ function telaObrigado(){
   return '<span class="eyebrow">Tudo certo</span>'+
     '<h1>Show'+(n?', '+esc(n):'')+'! <span class="grad">O seu material está a caminho</span></h1>'+
     '<p class="lead">Um especialista do meu time te manda o '+esc(CFG.isca)+' no WhatsApp '+esc(S.fone)+'.</p>'+
+    '<div class="vsl"><video id="vsl" src="../assets/vsl.mp4" poster="../assets/vsl-capa.jpg" playsinline muted autoplay preload="metadata"></video><button type="button" class="som" id="vsl-som">Toque para ouvir</button></div>'+
     '<div class="gift"><b>E você ganhou um presente</b><span>Um diagnóstico comercial comigo. É uma ligação de 20 minutos e você já sai com os primeiros direcionamentos.</span></div>'+
     '<a class="btn" href="'+esc(CFG.agenda)+'">Quero meu presente</a>'+
     '<p class="foot">Mateus Batista, Wertx</p>';
@@ -163,6 +164,13 @@ function telaSimples(){
 }
 function render(){
   tela.innerHTML = S.envio ? telaEnviando() : (S.fim==='ok' ? telaObrigado() : (S.fim==='simples' ? telaSimples() : telaPergunta()));
+  var v = document.getElementById('vsl');
+  if (v) {
+    v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function(){});
+    document.getElementById('vsl-som').onclick = function(){
+      v.muted = false; v.currentTime = 0; v.controls = true; this.remove(); v.play();
+    };
+  }
   var f = document.getElementById('f-fone');
   if (f) f.addEventListener('input', function(){ S.fone = mascara(f.value); f.value = S.fone; });
   var nm = document.getElementById('f-nome');
