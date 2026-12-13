@@ -1196,7 +1196,7 @@ function desenha(){
   if (S.envio){ fBarra.style.width = '100%'; h = '<div class="f-passo"><h2 id="f-titulo">Guardando as suas respostas</h2><p class="ajuda">Só um instante.</p></div>'; }
   else if (S.fim === 'ok'){
     fBarra.style.width = '100%';
-    var link = CFG.agenda + '?name=' + encodeURIComponent(S.nome.trim());
+    var link = CFG.agenda + '?name=' + encodeURIComponent(S.nome.trim()) + '&metadata%5Borigem%5D=site';
     h = '<div class="f-passo f-ok"><span class="check">'+IC_OK+'</span><h2 id="f-titulo">Pronto, '+esc(S.nome.trim().split(' ')[0])+'! Agora escolha o seu horário</h2><p class="ajuda">O diagnóstico é uma ligação de 20 minutos com o Mateus. Você sai com os primeiros direcionamentos pro seu consultório.</p><a class="btn" href="'+esc(link)+'">Escolher horário <span class="seta" aria-hidden="true">→</span></a></div>';
   } else if (S.fim === 'simples'){
     fBarra.style.width = '100%';
