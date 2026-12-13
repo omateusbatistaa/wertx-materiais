@@ -107,7 +107,13 @@ p{margin:0}
 .prova b{color:var(--ink);font-family:var(--display);font-size:20px}
 .prova i{width:1px;height:22px;background:var(--line)}
 
-.palco{position:relative;height:620px;perspective:1200px}
+.palco{--h:620px;position:relative;height:var(--h);perspective:1200px}
+.vsl-hero{position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;width:calc(var(--h)*9/16);border-radius:32px;overflow:hidden;background:#0b0f1a;box-shadow:0 40px 80px rgba(14,18,32,.22);z-index:2;transform-style:preserve-3d;transition:transform .2s ease-out}
+.vsl-hero video{width:100%;height:100%;object-fit:cover}
+.vsl-som{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;box-shadow:0 10px 26px rgba(24,73,214,.45);animation:pulso-b 2s ease-out infinite;z-index:3}
+.vsl-som svg{width:18px;height:18px}
+.palco .flutua{transition:transform .2s ease-out,opacity .45s var(--ease)}
+.palco.som .flutua{opacity:0;pointer-events:none}
 .foto-hero{position:absolute;inset:0 40px 0 60px;border-radius:32px;overflow:hidden;background:#cfd6e4;box-shadow:0 40px 80px rgba(14,18,32,.18);transform-style:preserve-3d;transition:transform .2s ease-out}
 .foto-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.04)}
 .foto-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,22,51,0) 75%,rgba(10,22,51,.5) 100%)}
@@ -117,9 +123,9 @@ p{margin:0}
 .chip-num{padding:14px 18px;display:flex;align-items:center;gap:12px}
 .chip-num b{font-family:var(--display);font-size:28px;line-height:1;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .chip-num span{font-size:13px;color:var(--muted);line-height:1.25;max-width:110px}
-.c1{top:46px;left:0}
-.c2{top:300px;right:0}
-.mini-crm{left:10px;bottom:34px;width:330px;padding:14px}
+.c1{top:40px;left:-40px}
+.c2{top:420px;right:-40px}
+.mini-crm{left:-60px;bottom:84px;width:250px;padding:12px}
 .mini-crm .mt{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:10px}
 .mini-crm .ao-vivo{display:inline-flex;align-items:center;gap:6px;color:var(--ok)}
 .mini-crm .ao-vivo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulso-ok 1.8s infinite}
@@ -440,8 +446,8 @@ main,header,footer{position:relative;z-index:1}
   .nav.aberto .nav-cta{display:inline-flex;width:100%}
   .hero{padding:118px 0 60px}
   .hero-grid{grid-template-columns:1fr;gap:40px}
-  .palco{height:540px}
-  .foto-hero{inset:0 24px 0 24px}
+  .palco{--h:560px}
+  .c1{left:0}.c2{right:0}.mini-crm{left:0}
   .deps{grid-template-columns:1fr;gap:56px}
   .fund{grid-template-columns:1fr;gap:36px}
   .fund-foto{max-width:460px}
@@ -472,10 +478,10 @@ main,header,footer{position:relative;z-index:1}
   .b1{padding-top:236px}
   .b1 h3,.b1 p{max-width:none}
   .b1 .agenda-viva{left:28px;right:28px;width:auto}
-  .palco{height:470px}
+  .palco{--h:500px}
+  .mini-crm{display:none}
   .c1{top:16px;left:-4px}
-  .c2{top:150px;right:-4px}
-  .mini-crm{width:calc(100% - 20px);left:10px;bottom:16px}
+  .c2{display:none}
   .chip-num b{font-size:24px}
   .pipe-caixa{padding:26px 16px 20px;border-radius:26px}
   .etapa .bola{width:52px;height:52px;font-size:16px}
@@ -529,11 +535,11 @@ main,header,footer{position:relative;z-index:1}
         </div>
         <div class="prova"><b>+200</b> clientes atendidos <i></i> <b>R$ 10 MM+</b> gerados</div>
       </div>
-      <div class="palco" id="palco" aria-hidden="true">
-        <figure class="foto-hero" data-prof="8"><img src="img/mateus-hero.jpg" alt="" width="1000" height="1500" fetchpriority="high"><figcaption><b>Mateus Batista</b>Fundador da Wertx</figcaption></figure>
-        <div class="flutua chip-num c1" data-prof="22"><b data-conta="200" data-pre="+">+200</b><span>clientes atendidos</span></div>
-        <div class="flutua chip-num c2" data-prof="30"><b>R$ 10 MM+</b><span>em faturamento gerado</span></div>
-        <div class="flutua mini-crm" data-prof="16">
+      <div class="palco" id="palco">
+        <div class="vsl-hero" data-prof="6"><video id="vsl" src="../assets/vsl-doutor.mp4" poster="../assets/vsl-doutor-capa.jpg" playsinline muted autoplay loop preload="metadata" aria-label="Vídeo do Mateus Batista falando com médicos sobre o diagnóstico"></video><button type="button" class="vsl-som" id="vsl-som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Toque para ouvir</button></div>
+        <div class="flutua chip-num c1" data-prof="22" aria-hidden="true"><b data-conta="200" data-pre="+">+200</b><span>clientes atendidos</span></div>
+        <div class="flutua chip-num c2" data-prof="30" aria-hidden="true"><b>R$ 10 MM+</b><span>em faturamento gerado</span></div>
+        <div class="flutua mini-crm" data-prof="16" aria-hidden="true">
           <div class="mt"><span>Pipeline do consultório</span><span class="ao-vivo">ao vivo</span></div>
           <div class="cols" id="cols">
             <div class="col"><small>Novo contato</small><div class="card-lead"><i></i><em></em></div><div class="card-lead"><i></i><em></em></div></div>
@@ -908,12 +914,27 @@ if (!movRed && !toque){
     var r = palco.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
     Array.prototype.forEach.call(camadas, function(c){
       var p = +c.getAttribute('data-prof');
-      c.style.transform = c.classList.contains('foto-hero') ? 'rotateY('+(x*p)+'deg) rotateX('+(-y*p)+'deg)' : 'translate('+(x*p*1.4)+'px,'+(y*p*1.4)+'px)';
+      if (palco.classList.contains('som')) return;
+      c.style.transform = c.classList.contains('vsl-hero') ? 'rotateY('+(x*p)+'deg) rotateX('+(-y*p)+'deg)' : 'translate('+(x*p*1.4)+'px,'+(y*p*1.4)+'px)';
     });
   });
   addEventListener('mousemove', function(e){ document.body.classList.add('mouse'); luz.style.transform = 'translate('+e.clientX+'px,'+e.clientY+'px)'; }, {passive:true});
   document.addEventListener('mouseleave', function(){ document.body.classList.remove('mouse'); });
 }
+
+/* ===== VSL do topo ===== */
+(function(){
+  var v = document.getElementById('vsl'), b = document.getElementById('vsl-som'); if (!v) return;
+  if (movRed){ v.removeAttribute('autoplay'); v.pause(); }
+  else { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  b.addEventListener('click', function(){
+    palco.classList.add('som');
+    Array.prototype.forEach.call(palco.querySelectorAll('[data-prof]'), function(c){ c.style.transform = ''; });
+    v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; b.remove();
+    var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
+  });
+  v.addEventListener('ended', function(){ palco.classList.remove('som'); });
+})();
 
 /* ===== mini CRM ao vivo ===== */
 (function(){
