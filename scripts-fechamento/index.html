@@ -68,6 +68,8 @@ h2{font-size:22px;line-height:1.2;font-weight:700}
 .gift b{font-family:var(--display);font-size:19px;letter-spacing:-.01em}
 .gift span{color:var(--muted);font-size:16px}
 .relatos{margin-top:24px;display:flex;flex-direction:column;gap:14px}.relatos[hidden]{display:none}.relatos h2{font-size:20px}.relatos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.relatos figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}.relatos video{width:100%;aspect-ratio:9/16;border-radius:12px;display:block;background:#0b0f1a;object-fit:cover}.relatos .destaque{grid-column:1/-1}.relatos .destaque video{max-width:280px;margin:0 auto}.relatos .destaque figcaption{text-align:center}.relatos img{width:100%;height:auto;border-radius:12px;display:block}.relatos figcaption{font-size:13.5px;line-height:1.4;color:var(--muted)}footer{max-width:560px;width:100%;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:12.5px}
+.lado,.perg{display:contents}.lado.so-desk{display:none}.card.ok .vsl{order:1}.card.ok .gift,.card.ok .btn,.card.ok .foot{order:2}.relatos-todos{display:flex;flex-direction:column;gap:12px}
+@media (min-width:960px){.top,main,footer{max-width:1080px}.teste{max-width:1040px}main{padding-top:28px}.card{max-width:640px;margin:0 auto;padding:40px 44px}h1{font-size:46px}.card.duas{max-width:none;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:64px;row-gap:22px;align-items:start;padding:48px 56px}.card.duas .prog{grid-column:1/-1}.card.duas .lado,.card.duas .perg{display:flex;flex-direction:column;gap:16px}.card.duas .lado.so-desk{display:flex}.card.ok{grid-template-columns:minmax(0,1fr) 300px;align-items:center}.card.ok .vsl{max-width:none;margin:0}.relatos{margin-top:40px}.relatos h2{font-size:26px}.relatos-todos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:start}.relatos-todos .relatos-grid{display:contents}.relatos .destaque{grid-column:auto}.relatos .destaque video{max-width:none}.relatos .destaque figcaption{text-align:left}}
 </style>
 </head>
 <body>
@@ -82,7 +84,7 @@ h2{font-size:22px;line-height:1.2;font-weight:700}
   </section>
   <section class="relatos" id="relatos" aria-label="Relatos de clientes da Wertx" hidden>
     <h2>Relatos de clientes da Wertx</h2>
-    <div class="relatos-grid">
+    <div class="relatos-todos"><div class="relatos-grid">
       <figure class="destaque"><video src="../assets/depoimento-pedro.mp4" poster="../assets/depoimento-pedro-capa.jpg" controls playsinline preload="none" aria-label="Depoimento em vídeo do Dr. Pedro Sátiro, dentista da Clínica Horus"></video><figcaption>Dr. Pedro Sátiro, dentista da Clínica Horus: mais procura de pacientes e quase o triplo do que investiu.</figcaption></figure>
       <figure><video src="../assets/depoimento-marcel.mp4" poster="../assets/depoimento-marcel-capa.jpg" controls playsinline preload="none" aria-label="Depoimento em vídeo do Dr. Marcel, ortopedista"></video><figcaption>Dr. Marcel, ortopedista: mais consultas e cirurgias no consultório particular.</figcaption></figure>
       <figure><video src="../assets/depoimento-verciany.mp4" poster="../assets/depoimento-verciany-capa.jpg" controls playsinline preload="none" aria-label="Depoimento em vídeo de Verciany Silveira, psicóloga"></video><figcaption>Verciany Silveira, psicologia: ajustou valores, comercial e marketing.</figcaption></figure>
@@ -90,7 +92,7 @@ h2{font-size:22px;line-height:1.2;font-weight:700}
     <div class="relatos-grid">
       <figure><a href="../assets/depoimento-carol.jpg" target="_blank" rel="noopener"><img src="../assets/depoimento-carol.jpg" width="506" height="814" loading="lazy" alt="Print de WhatsApp em que a Carol conta que, depois da aula de vendas da consultoria, passou a fechar o plano de tratamento que o paciente precisa"></a><figcaption>Carol passou a apresentar planos de tratamento depois da aula de vendas da consultoria.</figcaption></figure>
       <figure><a href="../assets/depoimento-protocolo.jpg" target="_blank" rel="noopener"><img src="../assets/depoimento-protocolo.jpg" width="476" height="760" loading="lazy" alt="Print de WhatsApp de uma cliente mostrando um orçamento de protocolo de R$ 17 mil fechado"></a><figcaption>Um protocolo de R$ 17 mil compartilhado nos depoimentos da Wertx.</figcaption></figure>
-    </div>
+    </div></div>
     <p class="legal">Os relatos são da consultoria Wertx. Não representam resultados atribuídos ao material gratuito nem garantia de resultado.</p>
   </section>
 </main>
@@ -138,7 +140,7 @@ function enviar(){
 function telaPergunta(){
   var q = CFG.qs[S.step], total = CFG.qs.length;
   var h = '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+(S.step+1)+'" aria-label="Pergunta '+(S.step+1)+' de '+total+'"><div style="width:'+Math.round((S.step+1)/total*100)+'%"></div></div>';
-  if (S.step===0) h += '<span class="eyebrow">Material gratuito</span><h1>'+esc(CFG.nome[0])+' <span class="grad">'+esc(CFG.nome[1])+'</span></h1><p class="lead">Responde '+(total-1)+' perguntas rápidas e o material chega no seu WhatsApp.</p>';
+  h += '<div class="lado'+(S.step===0?'':' so-desk')+'"><span class="eyebrow">Material gratuito</span><h1>'+esc(CFG.nome[0])+' <span class="grad">'+esc(CFG.nome[1])+'</span></h1><p class="lead">Responde '+(total-1)+' perguntas rápidas e o material chega no seu WhatsApp.</p></div><div class="perg">';
   if (q.id==='contato'){
     h += '<h2>Pra onde eu mando o material?</h2>'+
       '<div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" value="'+esc(S.nome)+'"></div>'+
@@ -152,19 +154,19 @@ function telaPergunta(){
     }).join('')+'</div>';
   }
   if (S.step>0) h += '<button type="button" class="link" data-act="voltar">Voltar</button>';
-  h += '<p class="foot">Pergunta '+(S.step+1)+' de '+total+'</p>';
+  h += '<p class="foot">Pergunta '+(S.step+1)+' de '+total+'</p></div>';
   return h;
 }
 function telaEnviando(){ return '<span class="eyebrow">Só um instante</span><h2>Guardando as suas respostas</h2>'; }
 function telaObrigado(){
   var n = primeiro();
-  return '<span class="eyebrow">Tudo certo</span>'+
+  return '<div class="lado"><span class="eyebrow">Tudo certo</span>'+
     '<h1>Show'+(n?', '+esc(n):'')+'! <span class="grad">O seu material está a caminho</span></h1>'+
     '<p class="lead">Um especialista do meu time te manda o '+esc(CFG.isca)+' no WhatsApp '+esc(S.fone)+'.</p>'+
-    '<div class="vsl"><video id="vsl" src="../assets/vsl.mp4" poster="../assets/vsl-capa.jpg" playsinline muted autoplay preload="metadata"></video><button type="button" class="som" id="vsl-som">Toque para ouvir</button></div>'+
     '<div class="gift"><b>E você ganhou um presente</b><span>Um diagnóstico comercial comigo. É uma ligação de 20 minutos e você já sai com os primeiros direcionamentos.</span></div>'+
     '<a class="btn" href="'+esc(CFG.agenda)+'">Quero meu presente</a>'+
-    '<p class="foot">Mateus Batista, Wertx</p>';
+    '<p class="foot">Mateus Batista, Wertx</p></div>'+
+    '<div class="vsl"><video id="vsl" src="../assets/vsl.mp4" poster="../assets/vsl-capa.jpg" playsinline muted autoplay preload="metadata"></video><button type="button" class="som" id="vsl-som">Toque para ouvir</button></div>';
 }
 function telaSimples(){
   var n = primeiro();
@@ -177,6 +179,7 @@ function telaSimples(){
 }
 function render(){
   tela.innerHTML = S.envio ? telaEnviando() : (S.fim==='ok' ? telaObrigado() : (S.fim==='simples' ? telaSimples() : telaPergunta()));
+  tela.className = 'card' + (S.envio ? '' : (S.fim==='ok' ? ' duas ok' : (S.fim ? '' : ' duas')));
   document.getElementById('relatos').hidden = !(S.fim==='ok' && !S.envio);
   var v = document.getElementById('vsl');
   if (v) {
