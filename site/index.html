@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wertx: estrutura comercial para consultórios e clínicas da saúde</title>
+<meta name="description" content="A Wertx estrutura ofertas, comercial e aquisição junto com você e treina o seu time, pra você faturar mais no particular com previsibilidade.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wertx">
+<meta property="og:title" content="Wertx: fature mais no particular, com previsibilidade">
+<meta property="og:description" content="Estrutura comercial para consultórios e clínicas da área da saúde. Agende um diagnóstico de 20 minutos com o Mateus.">
+<meta property="og:image" content="https://presente.wertx.com.br/site/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --ink:#0E1220; --ink-2:#2A3044; --muted:#5A6072; --line:#E3E7F0; --paper:#FFFFFF; --mist:#F3F5FA;
+  --blue:#1849D6; --sky:#5B93FF; --deep:#0F2F8C; --soft:#EEF3FF; --edge:#9DBBFF;
+  --night:#0A1633; --night-2:#12224A; --night-line:rgba(157,187,255,.18); --signal:#FF5A4E; --ok:#18A86B;
+  --grad:linear-gradient(100deg,#5B93FF 0%,#1849D6 55%,#0F2F8C 100%);
+  --display:'Inter Tight','Inter',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:1160px; --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- barra de progresso + nav ---------- */
+.progresso{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:60}
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 24px));z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 22px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(227,231,240,.9);transition:padding .3s var(--ease),box-shadow .3s var(--ease),top .3s var(--ease)}
+.nav.rolou{top:8px;padding-top:8px;padding-bottom:8px;box-shadow:0 14px 40px rgba(14,18,32,.10)}
+.nav .logo img{height:26px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;color:var(--ink-2)}
+.nav ul a{text-decoration:none;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav ul a:hover::after,.nav ul a.ativo::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:10px 20px;font-size:15px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:background .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.nav.aberto .menu-btn span{background:transparent}
+.nav.aberto .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+.nav.aberto .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- botões ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:15px 28px;border:0;border-radius:999px;background:var(--grad);background-size:160% 100%;background-position:0 0;color:#fff;font-weight:700;font-size:17px;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-position .5s var(--ease);will-change:transform}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);animation:brilho 3.6s ease-in-out infinite;z-index:-1;pointer-events:none}
+.btn:hover{background-position:100% 0;box-shadow:0 16px 36px rgba(24,73,214,.32)}
+.btn:active{transform:scale(.97)}
+.btn.claro{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.claro::after{display:none}
+.btn.claro:hover{box-shadow:0 12px 28px rgba(14,18,32,.10)}
+.btn .seta{display:inline-block;transition:transform .25s var(--ease)}
+.btn:hover .seta{transform:translateX(4px)}
+@keyframes brilho{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+
+/* ---------- títulos de seção ---------- */
+.sec{padding:120px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--blue);background:var(--soft);border:1px solid #D6E2FF;border-radius:999px;padding:6px 14px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulso 2.2s ease-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(24,73,214,.45)}80%,100%{box-shadow:0 0 0 9px rgba(24,73,214,0)}}
+.cab{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;max-width:760px;margin:0 auto 56px}
+.cab h2{font-size:clamp(32px,5vw,52px);line-height:1.06;font-weight:700}
+.cab p{color:var(--muted);font-size:18px;max-width:620px}
+.escuro{background:var(--night);color:#fff}
+.escuro .cab p{color:#AEB9D6}
+.escuro .tag{background:rgba(255,90,78,.10);border-color:rgba(255,90,78,.35);color:#FF9A91}
+.escuro .tag::before{background:var(--signal);animation:pulso-v 2.2s ease-out infinite}
+@keyframes pulso-v{0%{box-shadow:0 0 0 0 rgba(255,90,78,.5)}80%,100%{box-shadow:0 0 0 9px rgba(255,90,78,0)}}
+
+/* revelar ao rolar */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:150px 0 90px;overflow:hidden;background:radial-gradient(1200px 600px at 85% -10%,#E3ECFF 0%,rgba(227,236,255,0) 60%),radial-gradient(900px 500px at -10% 30%,#F0F4FF 0%,rgba(240,244,255,0) 60%),var(--paper)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1;font-weight:800;letter-spacing:-.04em;margin:22px 0 22px}
+.troca{display:inline-grid;vertical-align:bottom;height:1.04em;overflow:hidden}
+.troca span{grid-area:1/1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em;transform:translateY(110%);transition:transform .7s var(--ease)}
+.troca span.vis{transform:none}
+.troca span.sai{transform:translateY(-110%)}
+.hero .sub{font-size:19px;color:var(--ink-2);max-width:560px}
+.hero .sub s{color:var(--muted);text-decoration-color:var(--signal);text-decoration-thickness:2px}
+.pilares{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 32px;padding:0;list-style:none}
+.pilares li{font-size:14px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;transition:transform .2s var(--ease),border-color .2s,color .2s}
+.pilares li:hover{transform:translateY(-2px);border-color:var(--edge);color:var(--blue)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prova{display:flex;align-items:center;gap:14px;margin-top:28px;color:var(--muted);font-size:15px}
+.prova b{color:var(--ink);font-family:var(--display);font-size:20px}
+.prova i{width:1px;height:22px;background:var(--line)}
+
+.palco{position:relative;height:620px;perspective:1200px}
+.foto-hero{position:absolute;inset:0 40px 0 60px;border-radius:32px;overflow:hidden;background:#cfd6e4;box-shadow:0 40px 80px rgba(14,18,32,.18);transform-style:preserve-3d;transition:transform .2s ease-out}
+.foto-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.04)}
+.foto-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,22,51,0) 75%,rgba(10,22,51,.5) 100%)}
+.foto-hero figcaption{position:absolute;right:24px;top:22px;text-align:right;z-index:2;color:#fff;font-size:14px;line-height:1.35}
+.foto-hero figcaption b{display:block;font-family:var(--display);font-size:19px}
+.flutua{position:absolute;z-index:3;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:20px;box-shadow:0 24px 50px rgba(14,18,32,.16);transition:transform .2s ease-out}
+.chip-num{padding:14px 18px;display:flex;align-items:center;gap:12px}
+.chip-num b{font-family:var(--display);font-size:28px;line-height:1;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip-num span{font-size:13px;color:var(--muted);line-height:1.25;max-width:110px}
+.c1{top:46px;left:0}
+.c2{top:300px;right:0}
+.mini-crm{left:10px;bottom:34px;width:330px;padding:14px}
+.mini-crm .mt{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:10px}
+.mini-crm .ao-vivo{display:inline-flex;align-items:center;gap:6px;color:var(--ok)}
+.mini-crm .ao-vivo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulso-ok 1.8s infinite}
+@keyframes pulso-ok{0%{box-shadow:0 0 0 0 rgba(24,168,107,.5)}80%,100%{box-shadow:0 0 0 7px rgba(24,168,107,0)}}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative}
+.col{background:var(--mist);border-radius:10px;padding:6px 5px 4px;min-height:96px}
+.col small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin:0 2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-lead{height:20px;border-radius:6px;background:#fff;border:1px solid var(--line);margin-bottom:4px;display:flex;align-items:center;gap:4px;padding:0 5px}
+.card-lead i{width:8px;height:8px;border-radius:50%;background:var(--edge);flex:none}
+.card-lead em{flex:1;height:4px;border-radius:2px;background:#E6EAF3}
+.card-lead.voa{position:absolute;z-index:2;width:calc(25% - 15px);box-shadow:0 8px 18px rgba(24,73,214,.25);border-color:var(--edge);transition:left .9s var(--ease),top .9s var(--ease)}
+.card-lead.fechou i{background:var(--ok)}
+
+/* ---------- faixa de especialidades ---------- */
+.faixa{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;padding:22px 0}
+.faixa-trilho{display:flex;gap:48px;width:max-content;animation:roda 38s linear infinite}
+.faixa:hover .faixa-trilho{animation-play-state:paused}
+.faixa-trilho span{font-family:var(--display);font-weight:600;font-size:22px;color:#9AA3B8;white-space:nowrap;display:flex;align-items:center;gap:48px}
+.faixa-trilho span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--edge)}
+@keyframes roda{to{transform:translateX(-50%)}}
+
+/* ---------- depoimentos em vídeo ---------- */
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.dep{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.dep-video{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#0b0f1a;box-shadow:0 30px 60px rgba(14,18,32,.18);margin-bottom:14px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.dep-video:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 40px 80px rgba(14,18,32,.24)}
+.dep-video video{width:100%;height:100%;object-fit:cover}
+.dep-play{position:absolute;inset:auto 0 18px 0;margin:0 auto;width:max-content;display:inline-flex;align-items:center;gap:8px;background:rgba(10,22,51,.72);backdrop-filter:blur(8px);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:15px;animation:pulso-b 2s ease-out infinite}
+@keyframes pulso-b{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}80%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.dep-play svg{width:14px;height:14px}
+.dep.tocando .dep-play{display:none}
+.dep h3{font-size:22px}
+.dep .papel{color:var(--muted);font-size:15px}
+.dep .res{font-weight:700;font-size:15.5px;color:var(--blue);margin-top:4px;max-width:300px}
+
+/* ---------- números ---------- */
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+.num{padding:44px 24px;text-align:center;border-right:1px solid var(--line);position:relative}
+.num:last-child{border-right:0}
+.num b{display:block;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:clamp(34px,4.2vw,58px);line-height:1;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:10px;color:var(--muted);font-size:15.5px}
+
+/* ---------- gargalos ---------- */
+.gargalos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.garg{position:relative;background:var(--night-2);border:1px solid var(--night-line);border-radius:var(--r-md);padding:26px 22px 24px;min-height:220px;display:flex;flex-direction:column;gap:12px;transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s}
+.garg:hover{border-color:rgba(255,90,78,.5)}
+.garg::before{content:"";position:absolute;top:-1px;left:22px;width:44px;height:4px;border-radius:0 0 4px 4px;background:var(--signal)}
+.garg .n{font-family:var(--display);font-size:34px;font-weight:700;color:var(--signal);line-height:1}
+.garg h3{font-size:19px;line-height:1.25;color:#fff}
+.garg p{color:#AEB9D6;font-size:15px}
+.garg .brilho-mouse{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,90,78,.14),transparent 60%);opacity:0;transition:opacity .3s}
+.garg:hover .brilho-mouse{opacity:1}
+.ciclo{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:40px;color:#AEB9D6;font-size:16px}
+.ciclo b{color:#fff;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--night-line);border-radius:999px;padding:8px 16px}
+.ciclo svg{width:22px;height:22px;color:var(--signal);animation:gira 4s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* ---------- mitos (cartas que viram) ---------- */
+.mitos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mito{display:block;width:100%;perspective:1200px;border:0;background:none;padding:0;text-align:left;color:inherit}
+.mito-in{display:grid;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.mito.virou .mito-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r-md);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.frente{background:var(--night-2);border:1px solid var(--night-line)}
+.frente q{font-family:var(--display);font-size:clamp(20px,2.4vw,26px);font-weight:600;line-height:1.25;color:#fff;quotes:"\201C" "\201D"}
+.frente small{display:inline-flex;align-items:center;gap:8px;color:#AEB9D6;font-size:14px;font-weight:500}
+.frente small svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.mito:hover .frente small svg{transform:rotate(180deg)}
+.verso{background:linear-gradient(160deg,#2A1020 0%,#3A1424 100%);border:1px solid rgba(255,90,78,.45);transform:rotateY(180deg)}
+.verso b{font-family:var(--display);font-size:28px;color:var(--signal);letter-spacing:-.02em}
+.verso p{color:#F2D9D7;font-size:17px}
+
+/* ---------- a virada: pipeline ---------- */
+.virada{background:linear-gradient(180deg,var(--night) 0%,#0D1D44 40%,var(--paper) 40%)}
+.virada .cab h2{color:#fff}
+.pipe-caixa{background:#fff;border:1px solid var(--line);border-radius:32px;box-shadow:0 40px 90px rgba(14,18,32,.16);padding:36px 32px 32px}
+.pipe{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding-top:6px}
+.pipe-linha{position:absolute;left:6%;right:6%;top:34px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.pipe-linha i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(var(--prog,0));transition:transform .6s var(--ease)}
+.pipe-fluxo{position:absolute;left:6%;right:6%;top:30px;height:12px;pointer-events:none}
+.pipe-fluxo span{position:absolute;top:0;width:12px;height:12px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(91,147,255,.25);animation:flui 7s linear infinite;opacity:0}
+@keyframes flui{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:100%;opacity:0}}
+.etapa{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;padding:0 2px 6px;text-align:center}
+.etapa .bola{width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:18px;color:var(--muted);transition:transform .3s var(--ease),border-color .3s,background .3s,color .3s,box-shadow .3s}
+.etapa span{font-size:14px;font-weight:600;color:var(--ink-2)}
+.etapa:hover .bola{transform:scale(1.08);border-color:var(--edge)}
+.etapa.feita .bola{border-color:var(--edge);color:var(--blue)}
+.etapa[aria-selected="true"] .bola{background:var(--grad);border-color:transparent;color:#fff;transform:scale(1.14);box-shadow:0 12px 26px rgba(24,73,214,.35)}
+.pipe-painel{margin-top:28px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--soft);border:1px solid #D6E2FF;border-radius:var(--r-md);padding:22px 26px;min-height:112px}
+.pipe-painel .pn{font-family:var(--display);font-size:46px;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pipe-painel h3{font-size:22px;margin-bottom:4px}
+.pipe-painel p{color:var(--ink-2)}
+.pipe-painel .quem{font-size:13.5px;font-weight:600;color:var(--blue);background:#fff;border:1px solid #D6E2FF;border-radius:999px;padding:7px 14px;white-space:nowrap}
+.pipe-txt{animation:entra .45s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pipe-rodape{margin-top:18px;text-align:center;color:var(--muted);font-size:15px}
+
+/* ---------- citação ---------- */
+.citacao{max-width:900px;margin:0 auto;text-align:center}
+.citacao blockquote{margin:0;font-family:var(--display);font-size:clamp(24px,3.4vw,38px);line-height:1.22;font-weight:600;letter-spacing:-.02em}
+.citacao blockquote .p{opacity:.18;transition:opacity .25s}
+.citacao blockquote .p.on{opacity:1}
+.citacao cite{display:block;margin-top:24px;font-style:normal;color:var(--muted)}
+.citacao cite b{color:var(--ink)}
+
+/* ---------- fundador ---------- */
+.fund{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.fund-foto{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#cfd6e4;box-shadow:0 40px 80px rgba(14,18,32,.18)}
+.fund-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scale(1.15);will-change:transform}
+.fund-foto .selo{position:absolute;right:18px;top:18px;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center}
+.fund-foto .selo img{width:44px;height:44px;transform:none;object-fit:contain}
+.fund h2{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:16px 0 8px}
+.fund .cargo{color:var(--muted);font-size:18px;margin-bottom:24px}
+.fund .bio{color:var(--ink-2);font-size:17.5px;margin-bottom:24px}
+.cred{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:2px}
+.cred li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink-2)}
+.cred li svg{flex:none;width:20px;height:20px;color:var(--blue);margin-top:2px}
+.galeria{margin-top:72px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 18px;cursor:grab;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria.arrastando{cursor:grabbing;scroll-snap-type:none}
+.galeria figure{flex:none;width:300px;aspect-ratio:3/4;margin:0;border-radius:24px;overflow:hidden;scroll-snap-align:center;background:#cfd6e4;transition:transform .35s var(--ease)}
+.galeria figure:hover{transform:scale(1.02)}
+.galeria img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.galeria-dica{text-align:center;color:var(--muted);font-size:14px}
+
+/* ---------- o que muda ---------- */
+.muda{background:var(--mist)}
+.alterna{display:inline-flex;position:relative;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:0 auto 36px}
+.alterna button{position:relative;z-index:1;border:0;background:none;border-radius:999px;padding:12px 24px;font-weight:600;font-size:15.5px;color:var(--muted);transition:color .3s}
+.alterna button[aria-pressed="true"]{color:#fff}
+.alterna .pilula{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--ink);transition:left .4s var(--ease),width .4s var(--ease),background .4s}
+.alterna.depois .pilula{background:var(--blue)}
+.centro{display:flex;justify-content:center}
+.lista-muda{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:920px;margin:0 auto}
+.lm{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px 22px;transition:border-color .4s,transform .4s var(--ease)}
+.lm .ic{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#FFE9E7;color:var(--signal);transition:background .4s,color .4s,transform .5s var(--ease)}
+.lm .ic svg{width:15px;height:15px}
+.lm p{font-size:17px;color:var(--ink-2)}
+.lista-muda.depois .lm{border-color:#CFE0FF}
+.lista-muda.depois .lm .ic{background:#E3F7EE;color:var(--ok);transform:rotate(360deg)}
+.beneficios{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px}
+.ben{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:26px;transition:transform .3s var(--ease),box-shadow .3s}
+.ben:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(14,18,32,.08)}
+.ben .bi{width:46px;height:46px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:16px}
+.ben .bi svg{width:22px;height:22px}
+.ben h3{font-size:20px;margin-bottom:6px}
+.ben p{color:var(--muted);font-size:15.5px}
+
+/* ---------- calculadora ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:32px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(14,18,32,.10)}
+.calc-in{padding:40px;background:#fff;display:flex;flex-direction:column;gap:28px}
+.campo label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15.5px;margin-bottom:12px}
+.campo output{font-family:var(--display);font-size:22px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--blue) var(--p,50%),var(--line) var(--p,50%));outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 4px 12px rgba(24,73,214,.3);cursor:grab;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:active{transform:scale(1.15);cursor:grabbing}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:grab}
+.calc-out{padding:40px;background:var(--night);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative;overflow:hidden}
+.calc-out::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(91,147,255,.35),transparent 65%);top:-160px;right:-140px}
+.calc-out small{color:#AEB9D6;font-size:15px;position:relative}
+.calc-out .grande{font-family:var(--display);font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;position:relative}
+.calc-out .linha{display:flex;justify-content:space-between;border-top:1px solid var(--night-line);padding-top:14px;color:#C9D3EC;font-size:15.5px;position:relative}
+.calc-out .linha b{color:#fff;font-variant-numeric:tabular-nums}
+.calc-out .obs{font-size:13px;color:#8C98B8;position:relative}
+
+/* ---------- para quem é ---------- */
+.direto{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:980px;margin:0 auto}
+.dir{border-radius:var(--r-lg);padding:34px;border:1px solid var(--line);background:#fff}
+.dir.sim{border-color:#CFE0FF;background:linear-gradient(180deg,#F5F8FF,#fff)}
+.dir h3{font-size:22px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.dir ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.dir li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
+.dir li svg{flex:none;width:20px;height:20px;margin-top:2px}
+.dir.sim li svg{color:var(--ok)}
+.dir.nao li svg{color:var(--signal)}
+
+/* ---------- soluções ---------- */
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plano{position:relative;border-radius:var(--r-lg);padding:32px 28px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s}
+.plano:hover{box-shadow:0 30px 60px rgba(14,18,32,.12)}
+.plano .nivel{display:flex;gap:5px}
+.plano .nivel i{width:26px;height:6px;border-radius:6px;background:var(--line)}
+.plano .nivel i.on{background:var(--grad)}
+.plano h3{font-size:30px}
+.plano .desc{color:var(--muted);font-size:16px}
+.plano ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;flex:1}
+.plano li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--ink-2)}
+.plano li svg{flex:none;width:18px;height:18px;color:var(--blue);margin-top:3px}
+.plano .btn{width:100%}
+.plano.topo{background:var(--night);border-color:var(--night);color:#fff}
+.plano.topo .desc{color:#AEB9D6}
+.plano.topo li{color:#DCE3F5}
+.plano.topo li svg{color:var(--sky)}
+.plano.topo .nivel i{background:rgba(255,255,255,.15)}
+.plano.topo .nivel i.on{background:var(--grad)}
+.plano-nota{text-align:center;color:var(--muted);font-size:15px;margin-top:22px}
+
+/* ---------- cases ---------- */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center;gap:40px;margin:0 auto}
+.case{display:flex;flex-direction:column;gap:14px}
+.case-tela{border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px rgba(14,18,32,.10);transition:transform .4s var(--ease)}
+.case:nth-child(1) .case-tela{transform:rotate(-1.5deg)}
+.case:nth-child(2) .case-tela{transform:rotate(1.5deg)}
+.case:hover .case-tela{transform:rotate(0) scale(1.02)}
+.case-tela img{width:100%;height:auto}
+.case p{color:var(--ink-2);font-size:16px;text-align:center}
+.legal{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+
+/* ---------- diferenciais (bento) ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bx{position:relative;min-height:230px;border-radius:var(--r-lg);padding:100px 28px 28px;background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.bx::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(91,147,255,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.bx:hover::before{opacity:1}
+.bx h3{font-size:22px;position:relative}
+.bx p{color:var(--muted);font-size:15.5px;position:relative;max-width:440px}
+.bx .bi{position:absolute;top:26px;left:28px;width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.bx .bi svg{width:24px;height:24px}
+.b1{grid-column:span 4;background:var(--night);border-color:var(--night);color:#fff}
+.b1 p{color:#AEB9D6}.b1 h3,.b1 p{max-width:46%}
+.b1 .bi{background:rgba(91,147,255,.16);color:var(--sky)}
+.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 2}.b5{grid-column:span 2}
+.b1 .agenda-viva{position:absolute;right:28px;top:26px;display:flex;flex-direction:column;gap:8px;width:46%}
+.agenda-viva div{height:30px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--night-line);display:flex;align-items:center;padding:0 10px;gap:8px;font-size:12.5px;color:#C9D3EC;transform:translateX(30px);opacity:0;transition:transform .6s var(--ease),opacity .6s}
+.agenda-viva div i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.agenda-viva.on div{transform:none;opacity:1}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.qa{border:1px solid var(--line);border-radius:var(--r-md);background:#fff;transition:border-color .3s,box-shadow .3s}
+.qa.aberta{border-color:var(--edge);box-shadow:0 14px 34px rgba(24,73,214,.08)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:22px 24px;font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em}
+.qa .mais{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mist);position:relative;transition:background .3s,transform .4s var(--ease)}
+.qa .mais::before,.qa .mais::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.qa .mais::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.qa.aberta .mais{background:var(--blue);transform:rotate(180deg)}
+.qa.aberta .mais::before,.qa.aberta .mais::after{background:#fff}
+.qa.aberta .mais::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .resp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.qa.aberta .resp{grid-template-rows:1fr}
+.qa .resp>div{overflow:hidden}
+.qa .resp p{padding:0 24px 24px;color:var(--ink-2)}
+
+/* ---------- cta final ---------- */
+.final{position:relative;overflow:hidden;background:var(--night);color:#fff;text-align:center;padding:130px 0}
+.final canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(36px,5.6vw,68px);line-height:1.02;max-width:900px;margin:18px auto 18px}
+.final p{color:#AEB9D6;font-size:19px;max-width:600px;margin:0 auto 34px}
+.final .tag{background:rgba(91,147,255,.12);border-color:rgba(91,147,255,.35);color:#BFD2FF}
+.final .tag::before{background:var(--sky)}
+
+footer{background:#070F24;color:#8C98B8;padding:56px 0 calc(40px + env(safe-area-inset-bottom))}
+.rodape{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.rodape img{height:26px;width:auto;margin-bottom:14px}
+.rodape p{max-width:380px;font-size:15px}
+.rodape nav{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}
+.rodape nav a{text-decoration:none}
+.rodape nav a:hover{color:#fff}
+.copy{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
+
+/* barra fixa no celular */
+.barra-cel{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;transform:translateY(140%);transition:transform .45s var(--ease);display:none}
+.barra-cel.on{transform:none}
+.barra-cel .btn{width:100%;box-shadow:0 14px 34px rgba(24,73,214,.38)}
+
+/* luz que segue o mouse */
+.luz{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(91,147,255,.10),transparent 60%);transition:opacity .4s;opacity:0}
+body.mouse .luz{opacity:1}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- modal do formulário ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none!important}
+.modal-fundo{position:absolute;inset:0;background:rgba(10,22,51,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:aparece .3s ease}
+.modal-caixa{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:28px;padding:30px 26px 26px;box-shadow:0 40px 100px rgba(10,22,51,.4);animation:sobe-modal .45s var(--ease)}
+@keyframes aparece{from{opacity:0}}
+@keyframes sobe-modal{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.fechar{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease),background .2s}
+.fechar:hover{transform:rotate(90deg);background:var(--mist)}
+.fechar svg{width:16px;height:16px}
+.f-prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 50px 22px 0}
+.f-prog i{display:block;height:100%;border-radius:6px;background:var(--grad);transition:width .5s var(--ease)}
+.f-passo{display:flex;flex-direction:column;gap:14px;animation:entra .45s var(--ease)}
+.f-passo h2{font-size:26px;line-height:1.15}
+.f-passo .ajuda{color:var(--muted);font-size:15.5px}
+.opcoes{display:flex;flex-direction:column;gap:10px}
+.op{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-size:16.5px;font-weight:500;min-height:56px;transition:transform .18s var(--ease),border-color .18s,box-shadow .18s,background .18s}
+.op:hover{transform:translateY(-2px);border-color:var(--edge);box-shadow:0 10px 22px rgba(14,18,32,.07)}
+.op[aria-pressed="true"]{border-color:var(--blue);background:var(--soft);box-shadow:0 0 0 4px rgba(24,73,214,.12)}
+.campo-f{display:flex;flex-direction:column;gap:6px}
+.campo-f label{font-size:14px;font-weight:600}
+.campo-f input{border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font-size:17px;width:100%;transition:border-color .2s,box-shadow .2s}
+.campo-f input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(24,73,214,.12)}
+.erro{color:#B3261E;font-size:14.5px;font-weight:600}
+.f-voltar{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--muted);font-weight:600;font-size:15px;text-decoration:underline}
+.f-legal{color:var(--muted);font-size:12.5px}
+.f-ok{text-align:center;align-items:center}
+.f-ok .check{width:76px;height:76px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;animation:estoura .6s var(--ease)}
+.f-ok .check svg{width:36px;height:36px}
+@keyframes estoura{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.f-ok .btn{width:100%}
+.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1060px){
+  .gargalos{grid-template-columns:repeat(3,1fr)}
+  .gargalos .garg:nth-child(4),.gargalos .garg:nth-child(5){grid-column:span 1}
+  .numeros{grid-template-columns:repeat(2,1fr)}
+  .num:nth-child(2){border-right:0}
+  .num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:900px){
+  .nav ul,.nav .nav-cta{display:none}
+  .menu-btn{display:flex}
+  .nav.aberto{border-radius:28px;flex-wrap:wrap}
+  .nav.aberto ul{display:flex;flex-direction:column;gap:4px;width:100%;padding:8px 0 4px;font-size:18px}
+  .nav.aberto ul a{display:block;padding:12px 4px}
+  .nav.aberto .nav-cta{display:inline-flex;width:100%}
+  .hero{padding:118px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .palco{height:540px}
+  .foto-hero{inset:0 24px 0 24px}
+  .deps{grid-template-columns:1fr;gap:56px}
+  .fund{grid-template-columns:1fr;gap:36px}
+  .fund-foto{max-width:460px}
+  .planos{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .b1{grid-column:span 2}.b2,.b3,.b4,.b5{grid-column:span 1}
+  .pipe{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}
+  .pipe-linha,.pipe-fluxo{display:none}
+  .pipe-painel{grid-template-columns:auto 1fr}
+  .pipe-painel .quem{grid-column:1/-1;justify-self:start}
+  .barra-cel{display:block}
+  .sec{padding:88px 0}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .wrap{padding:0 18px}
+  .cab{margin-bottom:40px}
+  .gargalos{grid-template-columns:1fr}
+  .garg{min-height:0}
+  .mitos{grid-template-columns:1fr}
+  .lista-muda,.beneficios,.direto{grid-template-columns:1fr}
+  .cases{grid-template-columns:minmax(0,300px)}
+  .numeros{grid-template-columns:1fr 1fr}
+  .num{padding:30px 14px}
+  .bento{grid-template-columns:1fr}
+  .b1,.b2,.b3,.b4,.b5{grid-column:span 1}
+  .b1{padding-top:236px}
+  .b1 h3,.b1 p{max-width:none}
+  .b1 .agenda-viva{left:28px;right:28px;width:auto}
+  .palco{height:470px}
+  .c1{top:16px;left:-4px}
+  .c2{top:150px;right:-4px}
+  .mini-crm{width:calc(100% - 20px);left:10px;bottom:16px}
+  .chip-num b{font-size:24px}
+  .pipe-caixa{padding:26px 16px 20px;border-radius:26px}
+  .etapa .bola{width:52px;height:52px;font-size:16px}
+  .etapa span{font-size:11.5px;letter-spacing:-.01em}
+  .calc-in,.calc-out{padding:28px 22px}
+  .galeria figure{width:240px}
+  .alterna button{padding:11px 16px;font-size:14.5px}
+  .case:nth-child(n) .case-tela{transform:none}
+  .final{padding:96px 0 120px}
+  .acoes .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .troca span{transform:none}
+  .troca span:not(.vis){display:none}
+}
+</style>
+</head>
+<body>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+<div class="luz" id="luz" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#topo" aria-label="Wertx, voltar ao topo"><img src="img/logo-ink.png" alt="Wertx" width="102" height="26"></a>
+  <ul id="menu">
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#metodo">Método</a></li>
+    <li><a href="#fundador">Fundador</a></li>
+    <li><a href="#solucoes">Soluções</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+  </ul>
+  <a class="btn nav-cta" href="#diagnostico" data-abre-form>Agendar diagnóstico</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span></button>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <span class="tag">Para consultórios e clínicas da área da saúde</span>
+        <h1>Fature mais no particular, com <span class="troca" id="troca"><span class="vis">previsibilidade</span><span>agenda cheia</span><span>ticket maior</span><span>time treinado</span></span></h1>
+        <p class="sub"><s>Não é só tráfego. Não é só treinamento.</s> A Wertx estrutura as suas ofertas, o seu comercial e os seus canais de aquisição junto com você, e treina o seu time pra vender todos os dias.</p>
+        <ul class="pilares" aria-label="Frentes da Wertx">
+          <li>Ofertas e ticket</li><li>Processo comercial</li><li>Aquisição de pacientes</li><li>Treinamento do time</li><li>CRM e métricas</li>
+        </ul>
+        <div class="acoes">
+          <a class="btn magnetico" href="#diagnostico" data-abre-form>Agendar diagnóstico <span class="seta" aria-hidden="true">→</span></a>
+          <a class="btn claro" href="#depoimentos">Ver depoimentos</a>
+        </div>
+        <div class="prova"><b>+200</b> clientes atendidos <i></i> <b>R$ 10 MM+</b> gerados</div>
+      </div>
+      <div class="palco" id="palco" aria-hidden="true">
+        <figure class="foto-hero" data-prof="8"><img src="img/mateus-hero.jpg" alt="" width="1000" height="1500" fetchpriority="high"><figcaption><b>Mateus Batista</b>Fundador da Wertx</figcaption></figure>
+        <div class="flutua chip-num c1" data-prof="22"><b data-conta="200" data-pre="+">+200</b><span>clientes atendidos</span></div>
+        <div class="flutua chip-num c2" data-prof="30"><b>R$ 10 MM+</b><span>em faturamento gerado</span></div>
+        <div class="flutua mini-crm" data-prof="16">
+          <div class="mt"><span>Pipeline do consultório</span><span class="ao-vivo">ao vivo</span></div>
+          <div class="cols" id="cols">
+            <div class="col"><small>Novo contato</small><div class="card-lead"><i></i><em></em></div><div class="card-lead"><i></i><em></em></div></div>
+            <div class="col"><small>Agendou</small><div class="card-lead"><i></i><em></em></div></div>
+            <div class="col"><small>Consulta</small><div class="card-lead"><i></i><em></em></div></div>
+            <div class="col"><small>Fechou</small><div class="card-lead fechou"><i></i><em></em></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa" aria-label="Quem a Wertx atende">
+    <div class="faixa-trilho">
+      <span>Dentistas</span><span>Médicos</span><span>Ortopedistas</span><span>Psicólogos</span><span>Clínicas odontológicas</span><span>Consultórios particulares</span>
+      <span aria-hidden="true">Dentistas</span><span aria-hidden="true">Médicos</span><span aria-hidden="true">Ortopedistas</span><span aria-hidden="true">Psicólogos</span><span aria-hidden="true">Clínicas odontológicas</span><span aria-hidden="true">Consultórios particulares</span>
+    </div>
+  </div>
+
+  <!-- DEPOIMENTOS -->
+  <section class="sec" id="depoimentos">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Depoimentos</span><h2>Quem já colocou o método pra rodar</h2><p>Toque no vídeo pra ouvir cada relato.</p></div>
+      <div class="deps">
+        <article class="dep rv">
+          <div class="dep-video"><video src="../assets/depoimento-pedro.mp4" poster="../assets/depoimento-pedro-capa.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo do Dr. Pedro Sátiro"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
+          <h3>Dr. Pedro Sátiro</h3><p class="papel">Dentista, Clínica Horus</p><p class="res">Mais procura de pacientes e quase o triplo do que investiu</p>
+        </article>
+        <article class="dep rv">
+          <div class="dep-video"><video src="../assets/depoimento-marcel.mp4" poster="../assets/depoimento-marcel-capa.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo do Dr. Marcel"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
+          <h3>Dr. Marcel</h3><p class="papel">Ortopedista</p><p class="res">Mais consultas e cirurgias no consultório particular</p>
+        </article>
+        <article class="dep rv">
+          <div class="dep-video"><video src="../assets/depoimento-verciany.mp4" poster="../assets/depoimento-verciany-capa.jpg" playsinline muted loop preload="none" aria-label="Depoimento em vídeo de Verciany Silveira"></video><button class="dep-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir relato</button></div>
+          <h3>Verciany Silveira</h3><p class="papel">Psicologia</p><p class="res">Ajustou valores, comercial e marketing</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="sec" id="resultados" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Resultados</span><h2>Números de quem aplica o mesmo processo todo dia</h2></div>
+      <div class="numeros rv">
+        <div class="num"><b data-conta="200" data-pre="+">+200</b><span>clientes atendidos</span></div>
+        <div class="num"><b data-conta="10" data-pre="R$ " data-pos=" MM+">R$ 10 MM+</b><span>em faturamento gerado</span></div>
+        <div class="num"><b data-conta="7">7</b><span>protocolos de ativação de canais</span></div>
+        <div class="num"><b data-conta="8">8</b><span>etapas no processo comercial</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONDE PERDE DINHEIRO -->
+  <section class="sec escuro" id="gargalos">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Onde o consultório perde dinheiro</span><h2>Sem estrutura comercial, o ciclo se repete</h2><p>Esforço alto, crescimento baixo e dependência constante. Esses são os gargalos que mais aparecem nos diagnósticos.</p></div>
+      <div class="gargalos">
+        <article class="garg rv tilt"><div class="brilho-mouse"></div><span class="n">01</span><h3>Poucos atendimentos próprios</h3><p>O volume de pacientes que chega direto pra você é baixo e oscila de um mês pro outro.</p></article>
+        <article class="garg rv tilt"><div class="brilho-mouse"></div><span class="n">02</span><h3>Dependência de terceiros</h3><p>A agenda depende de clínicas parceiras e de indicação. Quando elas param, o faturamento para junto.</p></article>
+        <article class="garg rv tilt"><div class="brilho-mouse"></div><span class="n">03</span><h3>Faturamento sem previsão</h3><p>Você não sabe quanto vai faturar no mês que vem nem o que fazer pra mudar esse número.</p></article>
+        <article class="garg rv tilt"><div class="brilho-mouse"></div><span class="n">04</span><h3>Crescimento que não se sustenta</h3><p>Tem mês bom, tem mês ruim, e o consultório não sobe de patamar.</p></article>
+        <article class="garg rv tilt"><div class="brilho-mouse"></div><span class="n">05</span><h3>Serviços sem estrutura de ticket</h3><p>Procedimentos vendidos soltos, sem uma escada de ofertas que aumente o ticket médio.</p></article>
+      </div>
+      <div class="ciclo rv"><b>Esforço alto</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><b>Crescimento baixo</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><b>Dependência constante</b></div>
+    </div>
+  </section>
+
+  <!-- MITOS -->
+  <section class="sec escuro" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">A grande armadilha</span><h2>Enquanto você trata o sintoma, o problema continua lá</h2><p>Toque em cada frase pra ver por que ela não resolve.</p></div>
+      <div class="mitos">
+        <button class="mito rv" type="button" aria-pressed="false"><span class="mito-in"><span class="face frente"><q>Se eu investir mais em anúncio, entra mais paciente.</q><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Toque pra virar</small></span><span class="face verso"><b>Falso.</b><p>Anúncio traz contato. Sem processo comercial, a conversa para no WhatsApp e o investimento vai embora junto.</p></span></span></button>
+        <button class="mito rv" type="button" aria-pressed="false"><span class="mito-in"><span class="face frente"><q>Se eu contratar outra secretária, a agenda se resolve.</q><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Toque pra virar</small></span><span class="face verso"><b>Falso.</b><p>Sem script, cadência de follow-up e treinamento, cada pessoa atende de um jeito e o resultado continua dependendo do dia.</p></span></span></button>
+        <button class="mito rv" type="button" aria-pressed="false"><span class="mito-in"><span class="face frente"><q>Se eu baixar o preço, vou fechar mais.</q><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Toque pra virar</small></span><span class="face verso"><b>Falso.</b><p>O que fecha mais é oferta bem posicionada. Uma escada de serviços, da entrada ao alto ticket, aumenta conversão sem desvalorizar o seu trabalho.</p></span></span></button>
+        <button class="mito rv" type="button" aria-pressed="false"><span class="mito-in"><span class="face frente"><q>Indicação já basta pra manter a agenda cheia.</q><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Toque pra virar</small></span><span class="face verso"><b>Falso.</b><p>Indicação é ótima, mas não dá previsão. Um consultório que cresce tem mais de um canal trazendo paciente todo mês.</p></span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- A VIRADA: PIPELINE -->
+  <section class="sec virada" id="metodo">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag" style="background:rgba(91,147,255,.12);border-color:rgba(91,147,255,.35);color:#BFD2FF">A virada</span><h2>Do primeiro contato à indicação, um processo só</h2><p>Quando cada etapa tem dono, script e métrica, o fluxo irregular vira um sistema contínuo e previsível.</p></div>
+      <div class="pipe-caixa rv">
+        <div class="pipe" role="tablist" aria-label="Etapas do processo comercial" id="pipe">
+          <div class="pipe-linha" aria-hidden="true"><i id="pipe-prog"></i></div>
+          <div class="pipe-fluxo" aria-hidden="true"><span></span><span style="animation-delay:-1.75s"></span><span style="animation-delay:-3.5s"></span><span style="animation-delay:-5.25s"></span></div>
+        </div>
+        <div class="pipe-painel" id="pipe-painel" role="tabpanel" aria-live="polite"></div>
+        <p class="pipe-rodape">Toque em cada etapa pra ver o que muda no seu consultório.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITAÇÃO -->
+  <section class="sec" style="padding-top:40px">
+    <div class="wrap citacao">
+      <blockquote id="citacao">Nesse primeiro mês de consultoria já me ajudou. Já consigo aplicar em alguns pacientes e já estou conseguindo fechar os procedimentos que o paciente precisa, um plano de tratamento.</blockquote>
+      <cite><b>Carol</b>, cliente da Wertx, em mensagem no grupo da consultoria</cite>
+    </div>
+  </section>
+
+  <!-- FUNDADOR -->
+  <section class="sec" id="fundador" style="padding-top:40px">
+    <div class="wrap fund">
+      <div class="fund-foto rv"><img src="img/mateus-fundador.jpg" alt="Mateus Batista, fundador da Wertx" width="900" height="1350" loading="lazy" id="fund-img"><span class="selo" aria-hidden="true"><img src="img/w-mark.png" alt="" width="44" height="44"></span></div>
+      <div class="rv">
+        <span class="tag">Fundador</span>
+        <h2>Mateus Batista</h2>
+        <p class="cargo">Fundador e estrategista comercial da Wertx</p>
+        <p class="bio">É quem conduz o seu diagnóstico. Antes de falar de solução, ele olha como os pacientes chegam, como a sua secretária atende e onde as conversas estão parando.</p>
+        <ul class="cred">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mentorado por Vitor Dutra, na metodologia direta de Flávio Augusto</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mentorado pela Full Sales System</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Formação no IMEV, um dos maiores treinamentos para vendedores do Brasil</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Dale Carnegie: DCC Avançado e HIP (High Impact Presentations)</li>
+        </ul>
+        <a class="btn magnetico" href="#diagnostico" data-abre-form>Falar com o Mateus <span class="seta" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="galeria" id="galeria" aria-label="Fotos do Mateus Batista">
+      <figure><img src="img/bast-1.jpg" alt="Mateus Batista explicando algo à mesa" width="800" height="1200" loading="lazy"></figure>
+      <figure><img src="img/bast-4.jpg" alt="Mateus Batista sentado em estúdio, com câmera e luz ao redor" width="800" height="1200" loading="lazy"></figure>
+      <figure><img src="img/bast-3.jpg" alt="Mateus Batista de terno, com notebook" width="800" height="1200" loading="lazy"></figure>
+      <figure><img src="img/bast-2.jpg" alt="Mateus Batista trabalhando no notebook" width="800" height="1200" loading="lazy"></figure>
+      <figure><img src="img/bast-5.jpg" alt="Retrato de perfil do Mateus Batista de terno" width="800" height="1200" loading="lazy"></figure>
+    </div>
+    <p class="galeria-dica">Arraste pro lado</p>
+  </section>
+
+  <!-- O QUE MUDA -->
+  <section class="sec muda">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">O que muda na prática</span><h2>A diferença entre vender no esforço e vender com processo</h2></div>
+      <div class="centro rv"><div class="alterna" id="alterna" role="group" aria-label="Comparar antes e depois"><span class="pilula" aria-hidden="true"></span><button type="button" aria-pressed="true" data-lado="hoje">Hoje</button><button type="button" aria-pressed="false" data-lado="depois">Com a Wertx</button></div></div>
+      <div class="lista-muda rv" id="lista-muda"></div>
+      <div class="beneficios">
+        <article class="ben rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Alta margem</h3><p>Consultório operando com margem e tranquilidade financeira.</p></article>
+        <article class="ben rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Independência</h3><p>Crescer sem depender só do boca a boca ou do orgânico.</p></article>
+        <article class="ben rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Ticket elevado</h3><p>Serviços posicionados pra aumentar ticket médio e recorrência.</p></article>
+        <article class="ben rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Agenda qualificada</h3><p>Agenda que se preenche com constância e previsão.</p></article>
+        <article class="ben rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg></div><h3>Negócio de verdade</h3><p>Um consultório que para de depender só de você pra faturar.</p></article>
+        <article class="ben rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></div><h3>Qualidade de vida</h3><p>Mais tempo e cabeça livre pras outras áreas da vida.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="sec" id="conta">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Faça a conta</span><h2>Quanto vale melhorar o seu agendamento?</h2><p>Mexa nos números do seu consultório. A conta usa só o que você colocar aqui.</p></div>
+      <div class="calc rv">
+        <div class="calc-in">
+          <div class="campo"><label for="r-contatos">Contatos novos por mês <output id="o-contatos">80</output></label><input type="range" id="r-contatos" min="10" max="400" step="10" value="80"></div>
+          <div class="campo"><label for="r-agenda">Quantos viram consulta hoje <output id="o-agenda">20%</output></label><input type="range" id="r-agenda" min="5" max="80" step="1" value="20"></div>
+          <div class="campo"><label for="r-fecha">Quantas consultas fecham tratamento <output id="o-fecha">40%</output></label><input type="range" id="r-fecha" min="5" max="90" step="1" value="40"></div>
+          <div class="campo"><label for="r-ticket">Ticket médio do tratamento <output id="o-ticket">R$ 3.000</output></label><input type="range" id="r-ticket" min="500" max="20000" step="250" value="3000"></div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <small>Se mais 10 em cada 100 contatos virassem consulta, o seu consultório faturaria a mais por mês</small>
+          <div class="grande" id="calc-ganho">R$ 0</div>
+          <div class="linha"><span>Faturamento hoje</span><b id="calc-hoje">R$ 0</b></div>
+          <div class="linha"><span>Com +10 pontos de agendamento</span><b id="calc-novo">R$ 0</b></div>
+          <p class="obs">Simulação com os números que você escolheu. Não é promessa de resultado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA SER DIRETO -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Pra ser direto</span><h2>A Wertx não é pra todo consultório</h2></div>
+      <div class="direto">
+        <div class="dir sim rv"><h3>Faz sentido se você</h3><ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Já atende no particular e quer crescer ali</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Tem alguém cuidando do atendimento, ou quer ter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Quer previsão de faturamento, não só um mês bom</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Está disposto a mudar processo e treinar o time</li>
+        </ul></div>
+        <div class="dir nao rv"><h3>Não faz sentido se você</h3><ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Procura uma fórmula pronta que dispensa o seu envolvimento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Quer só mais seguidores, sem mexer no comercial</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Não pode investir no consultório neste momento</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUÇÕES -->
+  <section class="sec" id="solucoes" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Soluções</span><h2>Três níveis de acompanhamento, um objetivo: crescer com estrutura</h2><p>No diagnóstico, o Mateus indica qual faz sentido pro seu momento.</p></div>
+      <div class="planos">
+        <article class="plano rv tilt">
+          <div class="nivel" aria-label="Nível 1 de 3"><i class="on"></i><i></i><i></i></div>
+          <h3>Starter</h3>
+          <p class="desc">A base do processo comercial pra quem está estruturando o consultório.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Diagnóstico estratégico e definição do paciente ideal</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Arquitetura de ofertas, posicionamento e precificação</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Treinamento comercial e playbook de vendas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mapeamento de canais de aquisição</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Consultoria de CRM e acesso à Wertx Academy</li>
+          </ul>
+          <a class="btn claro" href="#diagnostico" data-abre-form data-plano="Starter">Quero saber mais</a>
+        </article>
+        <article class="plano rv tilt">
+          <div class="nivel" aria-label="Nível 2 de 3"><i class="on"></i><i class="on"></i><i></i></div>
+          <h3>WMed</h3>
+          <p class="desc">Mais acompanhamento de perto, com mentoria e marketing junto.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Toda a estrutura comercial do programa</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sessões de mentoria individual</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Tutorias com o time de marketing da Wertx</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Landing page profissional do consultório</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ingresso pra evento presencial</li>
+          </ul>
+          <a class="btn claro" href="#diagnostico" data-abre-form data-plano="WMed">Quero saber mais</a>
+        </article>
+        <article class="plano topo rv tilt">
+          <div class="nivel" aria-label="Nível 3 de 3"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <h3>High Med</h3>
+          <p class="desc">O nível mais profundo de acompanhamento da Wertx.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Escopo montado a partir do diagnóstico do seu consultório</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Apresentado na reunião com o Mateus</li>
+          </ul>
+          <a class="btn" href="#diagnostico" data-abre-form data-plano="High Med">Quero saber mais</a>
+        </article>
+      </div>
+      <p class="plano-nota rv">Os valores são apresentados na reunião, depois do diagnóstico.</p>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Cases</span><h2>O que os clientes mandam no grupo</h2></div>
+      <div class="cases">
+        <figure class="case rv"><div class="case-tela"><img src="../assets/depoimento-carol.jpg" alt="Print de WhatsApp em que a Carol conta que, depois da aula de vendas da consultoria, passou a fechar o plano de tratamento que o paciente precisa" width="506" height="814" loading="lazy"></div><p>Carol passou a apresentar planos de tratamento depois da aula de vendas.</p></figure>
+        <figure class="case rv"><div class="case-tela"><img src="../assets/depoimento-protocolo.jpg" alt="Print de WhatsApp de uma cliente mostrando um orçamento de protocolo de R$ 17 mil fechado" width="476" height="760" loading="lazy"></div><p>Um protocolo de R$ 17 mil compartilhado no grupo.</p></figure>
+      </div>
+      <p class="legal">Relatos de clientes da consultoria Wertx. Resultados variam de acordo com cada consultório e não são garantia de resultado.</p>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Diferenciais</span><h2>O que separa um consultório que tenta de um que cresce</h2></div>
+      <div class="bento">
+        <article class="bx b1 rv"><div class="agenda-viva" id="agenda-viva" aria-hidden="true"><div><i></i>Lead respondido em minutos</div><div><i></i>Avaliação agendada</div><div><i></i>Confirmação enviada</div><div><i></i>Plano apresentado</div></div><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><h3>Acompanhamento de perto</h3><p>Um facilitador formado no método Wertx acompanha a implementação, define prioridades e tira as suas dúvidas no dia a dia.</p></article>
+        <article class="bx b2 rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Scripts prontos</h3><p>Recepção, WhatsApp, confirmação, follow-up, pós-atendimento e pedido de indicação.</p></article>
+        <article class="bx b3 rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg></div><h3>Wertx Academy</h3><p>Treinamentos pra secretária, pra você e pro pós-venda, aplicados à sua realidade.</p></article>
+        <article class="bx b4 rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M13 9h5M13 13h5"/></svg></div><h3>CRM e métricas</h3><p>Leads, agenda, retornos e conversão num lugar só, com números que guiam a decisão.</p></article>
+        <article class="bx b5 rv"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>7 protocolos de ativação</h3><p>Ofertas, indicação, parcerias, reativação, networking, tráfego pago e social selling.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="duvidas" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab rv"><span class="tag">Dúvidas comuns</span><h2>O que todo profissional da saúde pergunta antes de falar com a gente</h2></div>
+      <div class="faq" id="faq">
+        <div class="qa rv"><button type="button" aria-expanded="false">Quanto custa trabalhar com a Wertx?<span class="mais" aria-hidden="true"></span></button><div class="resp"><div><p>Depende do programa e do momento do seu consultório. O valor é apresentado na reunião, depois do diagnóstico, quando já dá pra indicar o que faz sentido pra você.</p></div></div></div>
+        <div class="qa rv"><button type="button" aria-expanded="false">Funciona pra minha especialidade?<span class="mais" aria-hidden="true"></span></button><div class="resp"><div><p>A Wertx atende dentistas, médicos, ortopedistas, psicólogos e outros profissionais da saúde que atendem no particular. No diagnóstico o Mateus avalia o seu caso antes de qualquer proposta.</p></div></div></div>
+        <div class="qa rv"><button type="button" aria-expanded="false">Preciso investir em tráfego pago?<span class="mais" aria-hidden="true"></span></button><div class="resp"><div><p>Não necessariamente. O método trabalha com sete canais de aquisição, como indicação, parcerias, reativação de pacientes antigos e social selling. O tráfego pago entra quando faz sentido pro seu momento.</p></div></div></div>
+        <div class="qa rv"><button type="button" aria-expanded="false">Eu não tenho secretária. Ainda faz sentido?<span class="mais" aria-hidden="true"></span></button><div class="resp"><div><p>Os melhores resultados aparecem quando tem alguém cuidando do atendimento. Se hoje é você quem responde, o diagnóstico mostra se vale começar por aí.</p></div></div></div>
+        <div class="qa rv"><button type="button" aria-expanded="false">Como funciona o diagnóstico?<span class="mais" aria-hidden="true"></span></button><div class="resp"><div><p>É uma ligação de 20 minutos com o Mateus. Você conta como os pacientes chegam e como a sua secretária atende, ele mostra onde estão os gargalos e você sai com os primeiros direcionamentos.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final" id="diagnostico">
+    <canvas id="rede" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="tag">Diagnóstico comercial</span>
+      <h2>O seu consultório merece mais do que improviso</h2>
+      <p>Responda 5 perguntas rápidas e escolha um horário pra conversar 20 minutos com o Mateus.</p>
+      <a class="btn magnetico" href="#diagnostico" data-abre-form>Agendar diagnóstico <span class="seta" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape">
+      <div><img src="img/logo-branca.png" alt="Wertx" width="102" height="26"><p>Estrutura comercial, treinamento e aquisição para consultórios e clínicas da área da saúde.</p></div>
+      <nav aria-label="Rodapé"><a href="#resultados">Resultados</a><a href="#metodo">Método</a><a href="#fundador">Fundador</a><a href="#solucoes">Soluções</a><a href="https://www.instagram.com/omateusbatistaa/" rel="noopener">Instagram</a></nav>
+    </div>
+    <p class="copy">© <span id="ano">2026</span> Wertx. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<div class="barra-cel" id="barra-cel"><a class="btn" href="#diagnostico" data-abre-form>Agendar diagnóstico</a></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="f-titulo">
+  <div class="modal-fundo" data-fecha></div>
+  <div class="modal-caixa">
+    <button class="fechar" type="button" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="f-prog" aria-hidden="true"><i id="f-barra" style="width:0"></i></div>
+    <div id="f-tela"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var movRed = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var toque = window.matchMedia && matchMedia('(hover: none)').matches;
+document.documentElement.classList.add(movRed ? 'sem-mov' : 'js');
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+/* ===== configuração do formulário ===== */
+var CFG = {
+  agenda: 'https://cal.com/omateus-batistaa-792y5c/diagnostico-20min',
+  api: {url:'https://wertx.app.n8n.cloud/webhook/82a086ae-9642-4ee4-90c9-1ba941f7fc8b', ativo:false},
+  qs: [
+    {id:'esp', q:'Qual é a sua área?', ops:[{t:'Odontologia',v:'odonto'},{t:'Medicina',v:'medicina'},{t:'Psicologia',v:'psico'},{t:'Outra área da saúde',v:'outra'}]},
+    {id:'fat', q:'Quanto o consultório faturou no mês passado?', ops:[{t:'Até R$ 20 mil',v:1},{t:'De R$ 20 mil a R$ 40 mil',v:2},{t:'De R$ 40 mil a R$ 80 mil',v:3},{t:'Acima de R$ 80 mil',v:4}]},
+    {id:'tkt', q:'Quanto custa o seu procedimento principal?', ops:[{t:'Até R$ 1 mil',v:1},{t:'De R$ 1 mil a R$ 3 mil',v:2},{t:'De R$ 3 mil a R$ 5 mil',v:3},{t:'Acima de R$ 5 mil',v:4}]},
+    {id:'atd', q:'Quem responde o WhatsApp do consultório?', ops:[{t:'Eu mesma(o)',v:'eu'},{t:'Uma secretária que também cuida do administrativo',v:'adm'},{t:'Uma pessoa só pro atendimento',v:'ded'},{t:'Mais de uma pessoa',v:'time'}]},
+    {id:'contato'}
+  ]
+};
+
+/* ===== progresso + nav ===== */
+var prog = document.getElementById('progresso'), nav = document.getElementById('nav'), barra = document.getElementById('barra-cel');
+var heroFim = document.querySelector('.hero');
+function aoRolar(){
+  var h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+  nav.classList.toggle('rolou', scrollY > 30);
+  var passouHero = scrollY > heroFim.offsetHeight * .7;
+  var noFinal = scrollY + innerHeight > document.getElementById('diagnostico').offsetTop + 120;
+  barra.classList.toggle('on', passouHero && !noFinal);
+}
+addEventListener('scroll', aoRolar, {passive:true}); aoRolar();
+var menuBtn = document.getElementById('menu-btn');
+menuBtn.addEventListener('click', function(){ var a = nav.classList.toggle('aberto'); menuBtn.setAttribute('aria-expanded', a); menuBtn.setAttribute('aria-label', a ? 'Fechar menu' : 'Abrir menu'); });
+Array.prototype.forEach.call(nav.querySelectorAll('ul a'), function(a){ a.addEventListener('click', function(){ nav.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', false); }); });
+/* link ativo */
+if ('IntersectionObserver' in window){
+  var links = {}; Array.prototype.forEach.call(nav.querySelectorAll('ul a'), function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  var ioNav = new IntersectionObserver(function(es){ es.forEach(function(e){ var l = links[e.target.id]; if (l && e.isIntersecting){ Object.keys(links).forEach(function(k){ links[k].classList.remove('ativo'); }); l.classList.add('ativo'); } }); }, {rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(links).forEach(function(k){ var s = document.getElementById(k); if (s) ioNav.observe(s); });
+}
+
+/* ===== palavra que troca no título ===== */
+var troca = document.getElementById('troca');
+if (!movRed){
+  var palavras = troca.querySelectorAll('span'), atual = 0;
+  setInterval(function(){
+    var a = palavras[atual], prox = palavras[(atual+1) % palavras.length];
+    a.classList.remove('vis'); a.classList.add('sai');
+    prox.classList.remove('sai'); prox.classList.add('vis');
+    setTimeout(function(){ a.classList.remove('sai'); }, 750);
+    atual = (atual+1) % palavras.length;
+  }, 2400);
+}
+
+/* ===== parallax do palco + luz do mouse ===== */
+var palco = document.getElementById('palco'), luz = document.getElementById('luz');
+if (!movRed && !toque){
+  var camadas = palco.querySelectorAll('[data-prof]');
+  palco.parentNode.parentNode.addEventListener('mousemove', function(e){
+    var r = palco.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    Array.prototype.forEach.call(camadas, function(c){
+      var p = +c.getAttribute('data-prof');
+      c.style.transform = c.classList.contains('foto-hero') ? 'rotateY('+(x*p)+'deg) rotateX('+(-y*p)+'deg)' : 'translate('+(x*p*1.4)+'px,'+(y*p*1.4)+'px)';
+    });
+  });
+  addEventListener('mousemove', function(e){ document.body.classList.add('mouse'); luz.style.transform = 'translate('+e.clientX+'px,'+e.clientY+'px)'; }, {passive:true});
+  document.addEventListener('mouseleave', function(){ document.body.classList.remove('mouse'); });
+}
+
+/* ===== mini CRM ao vivo ===== */
+(function(){
+  var cols = document.getElementById('cols'); if (!cols || movRed) return;
+  var colunas = cols.querySelectorAll('.col');
+  function move(){
+    var de = Math.floor(Math.random()*3), orig = colunas[de], cards = orig.querySelectorAll('.card-lead:not(.voa)');
+    if (!cards.length || colunas[de+1].querySelectorAll('.card-lead').length > 3){ var ult = colunas[3].querySelector('.card-lead'); if (colunas[3].querySelectorAll('.card-lead').length > 2 && ult) ult.remove(); if (colunas[0].querySelectorAll('.card-lead').length < 3) colunas[0].insertAdjacentHTML('beforeend','<div class="card-lead"><i></i><em></em></div>'); return; }
+    var c = cards[cards.length-1], base = cols.getBoundingClientRect(), r = c.getBoundingClientRect();
+    var dest = colunas[de+1], rd = dest.getBoundingClientRect(), n = dest.querySelectorAll('.card-lead').length;
+    var voa = c.cloneNode(true); voa.classList.add('voa'); voa.style.left = (r.left-base.left)+'px'; voa.style.top = (r.top-base.top)+'px'; cols.appendChild(voa);
+    c.style.visibility = 'hidden';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ voa.style.left = (rd.left-base.left+5)+'px'; voa.style.top = (rd.top-base.top+20+n*24)+'px'; }); });
+    setTimeout(function(){ c.remove(); voa.remove(); var novo = document.createElement('div'); novo.className = 'card-lead' + (de+1===3 ? ' fechou' : ''); novo.innerHTML = '<i></i><em></em>'; dest.appendChild(novo);
+      if (colunas[0].querySelectorAll('.card-lead').length < 2) colunas[0].insertAdjacentHTML('beforeend','<div class="card-lead"><i></i><em></em></div>');
+      if (colunas[3].querySelectorAll('.card-lead').length > 3) colunas[3].querySelector('.card-lead').remove();
+    }, 950);
+  }
+  setInterval(move, 1600);
+})();
+
+/* ===== botões magnéticos ===== */
+if (!movRed && !toque){
+  Array.prototype.forEach.call(document.querySelectorAll('.magnetico'), function(b){
+    b.addEventListener('mousemove', function(e){ var r = b.getBoundingClientRect(); b.style.transform = 'translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'; });
+    b.addEventListener('mouseleave', function(){ b.style.transform = ''; });
+  });
+}
+
+/* ===== inclinação 3D + brilho do mouse ===== */
+if (!movRed && !toque){
+  Array.prototype.forEach.call(document.querySelectorAll('.tilt'), function(c){
+    c.addEventListener('mousemove', function(e){ var r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+      c.style.transform = 'perspective(900px) rotateY('+((x-.5)*8)+'deg) rotateX('+((.5-y)*8)+'deg) translateY(-4px)'; c.style.setProperty('--mx', (x*100)+'%'); c.style.setProperty('--my', (y*100)+'%'); });
+    c.addEventListener('mouseleave', function(){ c.style.transform = ''; });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.bx'), function(c){
+    c.addEventListener('mousemove', function(e){ var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX-r.left)+'px'); c.style.setProperty('--my', (e.clientY-r.top)+'px'); });
+  });
+}
+
+/* ===== revelar ao rolar + contadores ===== */
+function conta(el){
+  var alvo = +el.getAttribute('data-conta'), pre = el.getAttribute('data-pre')||'', pos = el.getAttribute('data-pos')||'', t0 = null, dur = 1600;
+  if (movRed){ el.textContent = pre+alvo+pos; return; }
+  function f(t){ if (!t0) t0 = t; var p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,4); el.textContent = pre+Math.round(alvo*e)+pos; if (p<1) requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+}
+if ('IntersectionObserver' in window && !movRed){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; var el = e.target; io.unobserve(el); el.classList.add('on');
+    Array.prototype.forEach.call(el.querySelectorAll('[data-conta]'), conta);
+    if (el.id === 'agenda-viva' || el.querySelector('#agenda-viva')) ativaAgenda();
+  }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  Array.prototype.forEach.call(document.querySelectorAll('.rv'), function(el){
+    var irmaos = Array.prototype.filter.call(el.parentNode.children, function(x){ return x.classList.contains('rv'); });
+    var i = irmaos.indexOf(el); if (i > 0) el.style.transitionDelay = Math.min(i*90, 450)+'ms';
+    io.observe(el);
+  });
+} else { ativaAgenda(); }
+function ativaAgenda(){ var a = document.getElementById('agenda-viva'); if (!a || a.classList.contains('on')) return; Array.prototype.forEach.call(a.children, function(d,i){ d.style.transitionDelay = (300+i*220)+'ms'; }); a.classList.add('on'); }
+
+/* ===== vídeos de depoimento ===== */
+Array.prototype.forEach.call(document.querySelectorAll('.dep'), function(d){
+  var v = d.querySelector('video'), b = d.querySelector('.dep-play'), caixa = d.querySelector('.dep-video');
+  if (!toque && !movRed){
+    caixa.addEventListener('mouseenter', function(){ if (!d.classList.contains('tocando')){ v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); } });
+    caixa.addEventListener('mouseleave', function(){ if (!d.classList.contains('tocando')){ v.pause(); } });
+  }
+  b.addEventListener('click', function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.dep.tocando'), function(o){ if (o !== d){ var ov = o.querySelector('video'); ov.pause(); ov.muted = true; ov.controls = false; o.classList.remove('tocando'); } });
+    d.classList.add('tocando'); v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; var p = v.play(); if (p && p.catch) p.catch(function(){});
+  });
+});
+
+/* ===== mitos ===== */
+Array.prototype.forEach.call(document.querySelectorAll('.mito'), function(m){
+  m.addEventListener('click', function(){ var v = m.classList.toggle('virou'); m.setAttribute('aria-pressed', v); });
+});
+
+/* ===== pipeline interativo ===== */
+var ETAPAS = [
+  ['Captação','Pacientes chegando por mais de um canal, não só por indicação.','Canais'],
+  ['Qualificação','A secretária entende o caso e o perfil do paciente antes de oferecer horário.','Secretária comercial'],
+  ['Agendamento','Script pra transformar a conversa no WhatsApp em avaliação marcada.','Secretária comercial'],
+  ['Confirmação','Cadência de confirmação pra reduzir faltas na agenda.','Secretária comercial'],
+  ['Atendimento','Consulta com intenção comercial: conexão, apresentação do plano e fechamento.','Profissional'],
+  ['Pós','Acompanhamento depois do fechamento pra o paciente seguir o tratamento.','Pós-venda'],
+  ['Retorno','Reativação de pacientes antigos e estímulo ao retorno preventivo.','Pós-venda'],
+  ['Indicação','Pedido de indicação com roteiro, transformando pacientes em embaixadores.','Pós-venda']
+];
+var pipe = document.getElementById('pipe'), painel = document.getElementById('pipe-painel'), pprog = document.getElementById('pipe-prog'), etapaAtual = 0, autoPipe = null;
+ETAPAS.forEach(function(e, i){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'etapa'; b.setAttribute('role','tab'); b.setAttribute('aria-selected', i===0); b.id = 'etapa-'+i;
+  b.innerHTML = '<span class="bola">'+(i+1)+'</span><span>'+e[0]+'</span>';
+  b.addEventListener('click', function(){ pararAuto(); mostra(i); });
+  b.addEventListener('keydown', function(ev){ if (ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ ev.preventDefault(); pararAuto(); var n = (i + (ev.key==='ArrowRight'?1:-1) + ETAPAS.length) % ETAPAS.length; mostra(n); document.getElementById('etapa-'+n).focus(); } });
+  pipe.appendChild(b);
+});
+function mostra(i){
+  etapaAtual = i;
+  Array.prototype.forEach.call(pipe.querySelectorAll('.etapa'), function(b, j){ b.setAttribute('aria-selected', j===i); b.classList.toggle('feita', j<i); b.tabIndex = j===i ? 0 : -1; });
+  pprog.style.setProperty('--prog', i/(ETAPAS.length-1));
+  var e = ETAPAS[i];
+  painel.innerHTML = '<span class="pn pipe-txt">'+(i+1)+'</span><div class="pipe-txt"><h3>'+e[0]+'</h3><p>'+e[1]+'</p></div><span class="quem pipe-txt">'+e[2]+'</span>';
+}
+function pararAuto(){ if (autoPipe){ clearInterval(autoPipe); autoPipe = null; } }
+mostra(0);
+if (!movRed && 'IntersectionObserver' in window){
+  var ioP = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !autoPipe && etapaAtual === 0){ autoPipe = setInterval(function(){ if (etapaAtual >= ETAPAS.length-1){ pararAuto(); return; } mostra(etapaAtual+1); }, 2200); ioP.disconnect(); } }); }, {threshold:.5});
+  ioP.observe(pipe);
+}
+
+/* ===== citação que acende palavra por palavra ===== */
+(function(){
+  var q = document.getElementById('citacao'); if (movRed) return;
+  var palavras = q.textContent.trim().split(/\s+/);
+  q.innerHTML = palavras.map(function(p){ return '<span class="p">'+p+'</span>'; }).join(' ');
+  var spans = q.querySelectorAll('.p');
+  function f(){ var r = q.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight*.85 - r.top) / (r.height + innerHeight*.35))); var n = Math.round(p*spans.length); for (var i=0;i<spans.length;i++) spans[i].classList.toggle('on', i<n); }
+  addEventListener('scroll', f, {passive:true}); f();
+})();
+
+/* ===== foto do fundador com parallax ===== */
+(function(){
+  var img = document.getElementById('fund-img'); if (movRed) return;
+  addEventListener('scroll', function(){ var r = img.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; var p = (r.top + r.height/2 - innerHeight/2) / innerHeight; img.style.transform = 'scale(1.15) translateY('+(p*-30)+'px)'; }, {passive:true});
+})();
+
+/* ===== galeria arrastável ===== */
+(function(){
+  var g = document.getElementById('galeria'), x0 = 0, s0 = 0, arr = false;
+  g.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; arr = true; x0 = e.clientX; s0 = g.scrollLeft; g.classList.add('arrastando'); g.setPointerCapture(e.pointerId); });
+  g.addEventListener('pointermove', function(e){ if (!arr) return; g.scrollLeft = s0 - (e.clientX - x0); });
+  function solta(){ arr = false; g.classList.remove('arrastando'); }
+  g.addEventListener('pointerup', solta); g.addEventListener('pointercancel', solta);
+  requestAnimationFrame(function(){ g.scrollLeft = (g.scrollWidth - g.clientWidth) / 2; });
+})();
+
+/* ===== hoje x com a Wertx ===== */
+var MUDA = {
+  hoje:['Sem clareza pra dimensionar e cobrar o time','Time sem processo e sem alta performance','Pacientes antigos esquecidos, sem reativação','Vende com muito esforço e sem previsão'],
+  depois:['Direção clara pra recrutar e treinar o time','Time treinado com os melhores processos da saúde','O máximo de cada contato com o paciente','Vendas previsíveis, constantes e escaláveis']
+};
+var alterna = document.getElementById('alterna'), listaMuda = document.getElementById('lista-muda'), pilula = alterna.querySelector('.pilula');
+var IC_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>', IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+function desenhaMuda(lado){
+  var depois = lado === 'depois';
+  listaMuda.classList.toggle('depois', depois); alterna.classList.toggle('depois', depois);
+  var itens = listaMuda.querySelectorAll('.lm');
+  if (!itens.length){ listaMuda.innerHTML = MUDA.hoje.map(function(){ return '<div class="lm"><span class="ic"></span><p></p></div>'; }).join(''); itens = listaMuda.querySelectorAll('.lm'); }
+  Array.prototype.forEach.call(itens, function(it, i){
+    setTimeout(function(){ it.querySelector('.ic').innerHTML = depois ? IC_OK : IC_X; var p = it.querySelector('p'); p.textContent = MUDA[lado][i]; if (!movRed){ p.classList.remove('pipe-txt'); void p.offsetWidth; p.classList.add('pipe-txt'); } }, movRed ? 0 : i*80);
+  });
+  var b = alterna.querySelector('[data-lado="'+lado+'"]');
+  Array.prototype.forEach.call(alterna.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x===b); });
+  pilula.style.left = b.offsetLeft+'px'; pilula.style.width = b.offsetWidth+'px';
+}
+alterna.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) desenhaMuda(b.getAttribute('data-lado')); });
+desenhaMuda('hoje'); addEventListener('resize', function(){ var b = alterna.querySelector('[aria-pressed="true"]'); pilula.style.left = b.offsetLeft+'px'; pilula.style.width = b.offsetWidth+'px'; });
+if (!movRed && 'IntersectionObserver' in window){
+  var ioM = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ ioM.disconnect(); setTimeout(function(){ if (alterna.querySelector('[data-lado="hoje"]').getAttribute('aria-pressed')==='true') desenhaMuda('depois'); }, 2600); } }); }, {threshold:.6});
+  ioM.observe(listaMuda);
+}
+
+/* ===== calculadora ===== */
+var brl = function(n){ return 'R$ ' + Math.round(n).toLocaleString('pt-BR'); };
+var R = {c:document.getElementById('r-contatos'), a:document.getElementById('r-agenda'), f:document.getElementById('r-fecha'), t:document.getElementById('r-ticket')};
+var mostrado = 0, animC = null;
+function calc(){
+  [R.c,R.a,R.f,R.t].forEach(function(r){ r.style.setProperty('--p', ((r.value-r.min)/(r.max-r.min)*100)+'%'); });
+  document.getElementById('o-contatos').textContent = R.c.value;
+  document.getElementById('o-agenda').textContent = R.a.value+'%';
+  document.getElementById('o-fecha').textContent = R.f.value+'%';
+  document.getElementById('o-ticket').textContent = brl(+R.t.value);
+  var c = +R.c.value, a = +R.a.value/100, f = +R.f.value/100, t = +R.t.value, a2 = Math.min(1, a + .10);
+  var hoje = c*a*f*t, novo = c*a2*f*t, ganho = novo - hoje;
+  document.getElementById('calc-hoje').textContent = brl(hoje);
+  document.getElementById('calc-novo').textContent = brl(novo);
+  var el = document.getElementById('calc-ganho'), de = mostrado, t0 = null;
+  if (animC) cancelAnimationFrame(animC);
+  if (movRed){ el.textContent = '+' + brl(ganho); mostrado = ganho; return; }
+  (function f2(ts){ if (!t0) t0 = ts; var p = Math.min(1,(ts-t0)/450), v = de + (ganho-de)*(1-Math.pow(1-p,3)); el.textContent = '+' + brl(v); mostrado = v; if (p<1) animC = requestAnimationFrame(f2); })(performance.now());
+}
+[R.c,R.a,R.f,R.t].forEach(function(r){ r.addEventListener('input', calc); }); calc();
+
+/* ===== faq ===== */
+Array.prototype.forEach.call(document.querySelectorAll('.qa'), function(q){
+  var b = q.querySelector('button');
+  b.addEventListener('click', function(){ var ab = !q.classList.contains('aberta'); Array.prototype.forEach.call(document.querySelectorAll('.qa.aberta'), function(o){ o.classList.remove('aberta'); o.querySelector('button').setAttribute('aria-expanded', false); }); q.classList.toggle('aberta', ab); b.setAttribute('aria-expanded', ab); });
+});
+
+/* ===== rede animada no CTA final ===== */
+(function(){
+  var cv = document.getElementById('rede'); if (!cv || movRed) return;
+  var x = cv.getContext('2d'), W, H, pts = [], vis = false, dpr = Math.min(2, window.devicePixelRatio||1), mouse = {x:-999,y:-999};
+  function tam(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); var n = Math.round(W*H/16000); pts = []; for (var i=0;i<n;i++) pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35}); }
+  tam(); addEventListener('resize', tam);
+  cv.parentNode.addEventListener('mousemove', function(e){ var r = cv.getBoundingClientRect(); mouse.x = e.clientX-r.left; mouse.y = e.clientY-r.top; });
+  cv.parentNode.addEventListener('mouseleave', function(){ mouse.x = mouse.y = -999; });
+  new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) requestAnimationFrame(q); }).observe(cv);
+  function q(){
+    if (!vis) return;
+    x.clearRect(0,0,W,H);
+    for (var i=0;i<pts.length;i++){ var p = pts[i]; p.x += p.vx; p.y += p.vy; if (p.x<0||p.x>W) p.vx*=-1; if (p.y<0||p.y>H) p.vy*=-1;
+      var dm = Math.hypot(p.x-mouse.x, p.y-mouse.y); if (dm < 140){ p.x += (p.x-mouse.x)/dm*.8; p.y += (p.y-mouse.y)/dm*.8; }
+      for (var j=i+1;j<pts.length;j++){ var o = pts[j], d = Math.hypot(p.x-o.x, p.y-o.y); if (d < 120){ x.strokeStyle = 'rgba(91,147,255,'+(0.22*(1-d/120))+')'; x.lineWidth = 1; x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(o.x,o.y); x.stroke(); } }
+      x.fillStyle = 'rgba(157,187,255,.7)'; x.beginPath(); x.arc(p.x,p.y,1.8,0,6.283); x.fill(); }
+    requestAnimationFrame(q);
+  }
+})();
+
+/* ===== formulário em modal ===== */
+var modal = document.getElementById('modal'), fTela = document.getElementById('f-tela'), fBarra = document.getElementById('f-barra');
+var S = {step:0, ans:{}, nome:'', fone:'', erro:'', fim:null, plano:'', envio:false}, ultimoFoco = null;
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function digitos(s){ return String(s).replace(/\D/g,''); }
+function mascara(v){ var d = digitos(v).slice(0,11); if (d.length<3) return d.length ? '('+d : ''; if (d.length<8) return '('+d.slice(0,2)+') '+d.slice(2); return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7); }
+function qualificado(){ return S.ans.tkt >= 3 && S.ans.atd !== 'eu'; }
+function textoDe(id){ var q = CFG.qs.filter(function(x){ return x.id===id; })[0]; if (!q || !q.ops) return ''; var o = q.ops.filter(function(x){ return x.v===S.ans[id]; })[0]; return o ? o.t : ''; }
+function abre(plano){ S = {step:0, ans:{}, nome:'', fone:'', erro:'', fim:null, plano:plano||'', envio:false}; ultimoFoco = document.activeElement; modal.hidden = false; document.body.style.overflow = 'hidden'; desenha(); }
+function fecha(){ modal.hidden = true; document.body.style.overflow = ''; if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus(); }
+Array.prototype.forEach.call(document.querySelectorAll('[data-abre-form]'), function(a){ a.addEventListener('click', function(e){ e.preventDefault(); abre(a.getAttribute('data-plano')); }); });
+modal.addEventListener('click', function(e){ if (e.target.closest('[data-fecha]')) fecha(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) fecha(); });
+if (/[#&]agendar\b/.test(location.hash)) setTimeout(function(){ abre(); }, 400);
+function desenha(){
+  var total = CFG.qs.length, h = '';
+  if (S.envio){ fBarra.style.width = '100%'; h = '<div class="f-passo"><h2 id="f-titulo">Guardando as suas respostas</h2><p class="ajuda">Só um instante.</p></div>'; }
+  else if (S.fim === 'ok'){
+    fBarra.style.width = '100%';
+    var link = CFG.agenda + '?name=' + encodeURIComponent(S.nome.trim());
+    h = '<div class="f-passo f-ok"><span class="check">'+IC_OK+'</span><h2 id="f-titulo">Pronto, '+esc(S.nome.trim().split(' ')[0])+'! Agora escolha o seu horário</h2><p class="ajuda">O diagnóstico é uma ligação de 20 minutos com o Mateus. Você sai com os primeiros direcionamentos pro seu consultório.</p><a class="btn" href="'+esc(link)+'">Escolher horário <span class="seta" aria-hidden="true">→</span></a></div>';
+  } else if (S.fim === 'simples'){
+    fBarra.style.width = '100%';
+    h = '<div class="f-passo f-ok"><span class="check">'+IC_OK+'</span><h2 id="f-titulo">Recebemos as suas respostas, '+esc(S.nome.trim().split(' ')[0])+'</h2><p class="ajuda">O time da Wertx vai olhar o seu caso e falar com você pelo WhatsApp. Enquanto isso, veja o conteúdo do Mateus no Instagram.</p><a class="btn claro" href="https://www.instagram.com/omateusbatistaa/" rel="noopener">Ver o Instagram</a></div>';
+  } else {
+    var q = CFG.qs[S.step]; fBarra.style.width = Math.round(S.step/total*100 + 100/total*.4)+'%';
+    h = '<div class="f-passo">';
+    if (q.id === 'contato'){
+      h += '<h2 id="f-titulo">Pra onde o Mateus manda a confirmação?</h2>'+
+        '<div class="campo-f"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" value="'+esc(S.nome)+'"></div>'+
+        '<div class="campo-f"><label for="f-fone">Seu WhatsApp com DDD</label><input id="f-fone" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" value="'+esc(S.fone)+'"></div>'+
+        (S.erro ? '<p class="erro" role="alert">'+esc(S.erro)+'</p>' : '')+
+        '<button class="btn" type="button" data-act="contato">Continuar</button><p class="f-legal">Ao continuar, você concorda em receber o contato da Wertx pelo WhatsApp.</p>';
+    } else {
+      h += (S.step===0 ? '<p class="ajuda">'+(S.plano ? 'Interesse: '+esc(S.plano)+'. ' : '')+'5 perguntas rápidas antes de escolher o horário.</p>' : '')+
+        '<h2 id="f-titulo">'+esc(q.q)+'</h2><div class="opcoes">'+q.ops.map(function(o,i){ return '<button type="button" class="op" data-op="'+i+'" aria-pressed="'+(S.ans[q.id]===o.v)+'">'+esc(o.t)+'</button>'; }).join('')+'</div>';
+    }
+    if (S.step > 0) h += '<button type="button" class="f-voltar" data-act="voltar">Voltar</button>';
+    h += '</div>';
+  }
+  fTela.innerHTML = h;
+  var foco = fTela.querySelector('#f-nome') || fTela.querySelector('.op') || fTela.querySelector('.btn');
+  if (foco) setTimeout(function(){ foco.focus({preventScroll:true}); }, 60);
+  var ff = document.getElementById('f-fone'); if (ff) ff.addEventListener('input', function(){ S.fone = mascara(ff.value); ff.value = S.fone; });
+  var fn = document.getElementById('f-nome'); if (fn) fn.addEventListener('input', function(){ S.nome = fn.value; });
+}
+fTela.addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-op')){
+    if (fTela.classList.contains('trava')) return;
+    var q = CFG.qs[S.step]; S.ans[q.id] = q.ops[+b.getAttribute('data-op')].v;
+    Array.prototype.forEach.call(fTela.querySelectorAll('.op'), function(o){ o.setAttribute('aria-pressed', o===b); });
+    fTela.classList.add('trava'); setTimeout(function(){ fTela.classList.remove('trava'); S.step++; desenha(); }, movRed ? 0 : 240); return;
+  }
+  var a = b.getAttribute('data-act');
+  if (a === 'voltar'){ S.step--; S.erro = ''; desenha(); }
+  if (a === 'contato'){
+    if (S.nome.trim().length < 2){ S.erro = 'Escreve o seu nome pra gente saber como te chamar.'; desenha(); return; }
+    if (digitos(S.fone).length !== 11){ S.erro = 'Confere o WhatsApp: precisa do DDD e dos 9 dígitos.'; desenha(); return; }
+    S.erro = ''; S.envio = true; desenha();
+    enviar().then(function(){ S.envio = false; S.fim = qualificado() ? 'ok' : 'simples'; desenha(); if (S.fim === 'ok') confete(); });
+  }
+});
+fTela.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.tagName === 'INPUT'){ var b = fTela.querySelector('[data-act="contato"]'); if (b) b.click(); } });
+function enviar(){
+  var respostas = {}; CFG.qs.forEach(function(q){ if (q.ops) respostas[q.q] = textoDe(q.id); });
+  var dados = {nome:S.nome.trim(), telefone:'55'+digitos(S.fone), icp:'Site', material:'site', qualificado:qualificado(), respostas:respostas, pagina:location.origin+location.pathname, origem:'site', plano:S.plano};
+  if (!CFG.api.ativo) return new Promise(function(r){ setTimeout(function(){ r(false); }, 500); });
+  var ctl = window.AbortController ? new AbortController() : null, lim = setTimeout(function(){ if (ctl) ctl.abort(); }, 8000);
+  return fetch(CFG.api.url, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(dados), signal: ctl ? ctl.signal : undefined})
+    .then(function(r){ clearTimeout(lim); return r.ok; }).catch(function(){ clearTimeout(lim); return false; });
+}
+function confete(){
+  if (movRed) return;
+  var c = document.createElement('canvas'); c.className = 'confete'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
+  var x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, cores = ['#5B93FF','#1849D6','#0F2F8C','#FFC93C','#9DBBFF'], ps = [];
+  for (var k=0;k<130;k++) ps.push({x:W/2+(Math.random()-.5)*W*.3, y:H*.4, vx:(Math.random()-.5)*15, vy:-Math.random()*14-4, r:Math.random()*6+4, a:Math.random()*6, va:(Math.random()-.5)*.4, c:cores[k%cores.length]});
+  var t0 = performance.now();
+  (function f(t){ var dt = t-t0; x.clearRect(0,0,W,H); ps.forEach(function(p){ p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.globalAlpha = Math.max(0,1-dt/2400); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); }); if (dt < 2400) requestAnimationFrame(f); else c.remove(); })(t0);
+}
+})();
+</script>
+</body>
+</html>
