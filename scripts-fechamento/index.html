@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wertx">
 <meta property="og:title" content="100 scripts pra fechar plano de tratamento">
-<meta property="og:description" content="Material gratuito da Wertx. Responde 4 perguntas rápidas e o material chega no seu WhatsApp.">
+<meta property="og:description" content="Material gratuito da Wertx. Responde 7 perguntas rápidas e o material chega no seu WhatsApp.">
 <meta property="og:url" content="https://presente.wertx.com.br/scripts-fechamento/">
 <meta property="og:image" content="https://presente.wertx.com.br/scripts-fechamento/og-fechamento-2.png">
 <meta property="og:image:width" content="1200">
@@ -114,7 +114,7 @@ body::after{width:min(60vw,520px);height:min(60vw,520px);top:45vh;left:55vw;back
   <section class="card" id="tela" aria-live="polite">
     <span class="eyebrow">Material gratuito</span>
     <h1>100 scripts <span class="grad">pra fechar plano de tratamento</span></h1>
-    <p class="lead">Responde 4 perguntas rápidas e o material chega no seu WhatsApp.</p>
+    <p class="lead">Responde 7 perguntas rápidas e o material chega no seu WhatsApp.</p>
     <noscript><p class="err">Ative o JavaScript do navegador pra responder as perguntas.</p></noscript>
   </section>
   <div class="extra" id="relatos" hidden>
@@ -147,7 +147,7 @@ body::after{width:min(60vw,520px);height:min(60vw,520px);top:45vh;left:55vw;back
 <script>
 (function(){
 'use strict';
-var CFG = {"icp": "ICP 2", "material": "fechamento", "agenda": "https://cal.com/omateus-batistaa-792y5c/diagnostico-20min", "isca": "material com 100 scripts pra fechar plano de tratamento", "nome": ["100 scripts", "pra fechar plano de tratamento"], "qs": [{"id": "e1", "q": "Fechar mais plano de tratamento com o paciente que já chega ajudaria a clínica hoje?", "ops": [{"t": "Sim, ajudaria", "v": "s"}, {"t": "Hoje não", "v": "n"}]}, {"id": "contato"}, {"id": "l1", "q": "Quem responde o WhatsApp da clínica?", "ops": [{"t": "Eu mesma(o)", "v": "eu"}, {"t": "Uma secretária que também cuida do administrativo", "v": "adm"}, {"t": "Uma pessoa só pro atendimento", "v": "ded"}, {"t": "Mais de uma pessoa", "v": "time"}]}, {"id": "d1", "q": "Quando o paciente recebe o valor do plano de tratamento, o que mais acontece?", "ops": [{"t": "Diz que vai pensar e some", "v": "some"}, {"t": "Pede desconto", "v": "desc"}, {"t": "Fecha só uma parte", "v": "parte"}, {"t": "Fecha o plano inteiro", "v": "fecha"}]}, {"id": "a1", "q": "Quanto a clínica faturou no mês passado?", "ops": [{"t": "Até R$ 30 mil", "v": 1}, {"t": "De R$ 30 mil a R$ 50 mil", "v": 2}, {"t": "De R$ 50 mil a R$ 100 mil", "v": 3}, {"t": "Acima de R$ 100 mil", "v": 4}]}], "regra": [{"id": "l1", "nao": "eu"}, {"id": "a1", "min": 3}]};
+var CFG = {"icp": "ICP 2", "material": "fechamento", "agenda": "https://cal.com/omateus-batistaa-792y5c/diagnostico-20min", "isca": "material com 100 scripts pra fechar plano de tratamento", "nome": ["100 scripts", "pra fechar plano de tratamento"], "qs": [{"id": "e1", "q": "Fechar mais plano de tratamento com o paciente que já chega ajudaria a clínica hoje?", "ops": [{"t": "Sim, ajudaria", "v": "s"}, {"t": "Hoje não", "v": "n"}]}, {"id": "contato"}, {"id": "esp", "q": "Qual é a sua área?", "ops": [{"t": "Odontologia", "v": "odonto"}, {"t": "Medicina", "v": "medicina"}, {"t": "Psicologia", "v": "psico"}, {"t": "Outra área da saúde", "v": "outra"}]}, {"id": "p1", "q": "Hoje, qual o seu papel na clínica?", "ops": [{"t": "Sou dona(o) ou sócia(o)", "v": "dono"}, {"t": "Sou gestora(or) ou gerente", "v": "gestor"}, {"t": "Sou secretária(o) ou recepcionista", "v": "sec"}, {"t": "Outro", "v": "outro"}]}, {"id": "l2", "q": "Quanto custa o seu procedimento principal?", "ops": [{"t": "Até R$ 1 mil", "v": 1}, {"t": "De R$ 1 mil a R$ 3 mil", "v": 2}, {"t": "De R$ 3 mil a R$ 5 mil", "v": 3}, {"t": "Acima de R$ 5 mil", "v": 4}]}, {"id": "l1", "q": "Quem responde o WhatsApp da clínica?", "ops": [{"t": "Eu mesma(o)", "v": "eu"}, {"t": "Uma secretária que também cuida do administrativo", "v": "adm"}, {"t": "Uma pessoa só pro atendimento", "v": "ded"}, {"t": "Mais de uma pessoa", "v": "time"}]}, {"id": "d1", "q": "Quando o paciente recebe o valor do plano de tratamento, o que mais acontece?", "ops": [{"t": "Diz que vai pensar e some", "v": "some"}, {"t": "Pede desconto", "v": "desc"}, {"t": "Fecha só uma parte", "v": "parte"}, {"t": "Fecha o plano inteiro", "v": "fecha"}]}, {"id": "a1", "q": "Quanto a clínica faturou no mês passado?", "ops": [{"t": "Até R$ 30 mil", "v": 1}, {"t": "De R$ 30 mil a R$ 50 mil", "v": 2}, {"t": "De R$ 50 mil a R$ 100 mil", "v": 3}, {"t": "Acima de R$ 100 mil", "v": 4}]}], "regra": [{"id": "l1", "nao": "eu"}, {"id": "a1", "min": 3}], "mql": [{"id": "p1", "sim": "dono"}, {"id": "l2", "min": 3}, {"id": "a1", "min": 3}, {"id": "l1", "nao": "eu"}]};
 var API = {url:'https://wertx.app.n8n.cloud/webhook/82a086ae-9642-4ee4-90c9-1ba941f7fc8b', ativo:true};
 var S = {step:0, ans:{}, nome:'', fone:'', erro:'', envio:false, fim:null};
 var tela = document.getElementById('tela');
@@ -169,6 +169,14 @@ function qualificado(){
     return v !== r.nao;
   });
 }
+function mql(){
+  return (CFG.mql||[]).every(function(r){
+    var v = S.ans[r.id];
+    if (r.sim !== undefined) return v === r.sim;
+    if (r.min !== undefined) return v >= r.min;
+    return v !== undefined && v !== r.nao;
+  });
+}
 function textoDe(id){
   for (var i=0;i<CFG.qs.length;i++){ var q = CFG.qs[i]; if (q.id===id && q.ops){ for (var j=0;j<q.ops.length;j++) if (q.ops[j].v===S.ans[id]) return q.ops[j].t; } }
   return '';
@@ -176,7 +184,7 @@ function textoDe(id){
 function enviar(){
   var respostas = {};
   CFG.qs.forEach(function(q){ if (q.ops) respostas[q.q] = textoDe(q.id); });
-  var dados = {nome:S.nome.trim(), telefone:'55'+digitos(S.fone), icp:CFG.icp, material:CFG.material, qualificado:qualificado(), respostas:respostas, pagina:location.origin+location.pathname, origem:(location.search.match(/[?&]o=([a-z]{1,20})/)||[])[1]||''};
+  var dados = {nome:S.nome.trim(), telefone:'55'+digitos(S.fone), icp:CFG.icp, material:CFG.material, qualificado:qualificado(), mql:mql(), respostas:respostas, pagina:location.origin+location.pathname, origem:(location.search.match(/[?&]o=([a-z]{1,20})/)||[])[1]||''};
   if (!API.ativo) return Promise.resolve(false);
   var ctl = window.AbortController ? new AbortController() : null;
   var limite = setTimeout(function(){ if (ctl) ctl.abort(); }, 8000);
