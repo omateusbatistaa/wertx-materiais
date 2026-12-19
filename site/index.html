@@ -883,7 +883,7 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 /* ===== configuração do formulário ===== */
 var CFG = {
   agenda: 'https://cal.com/omateus-batistaa-792y5c/diagnostico-20min',
-  api: {url:'https://wertx.app.n8n.cloud/webhook/82a086ae-9642-4ee4-90c9-1ba941f7fc8b', ativo:true},
+  api: {url:'https://server.wertx.com.br/public/v1/forms/site', chave:'wx_pk_yN6rs74r_SczX7-EJK-xClFbDMHIWnXUG27OhuqPDvM', reserva:'https://wertx.app.n8n.cloud/webhook/82a086ae-9642-4ee4-90c9-1ba941f7fc8b', ativo:true},
   qs: [
     {id:'esp', q:'Qual é a sua área?', ops:[{t:'Odontologia',v:'odonto'},{t:'Medicina',v:'medicina'},{t:'Psicologia',v:'psico'},{t:'Outra área da saúde',v:'outra'}]},
     {id:'fat', q:'Quanto o consultório faturou no mês passado?', ops:[{t:'Até R$ 20 mil',v:1},{t:'De R$ 20 mil a R$ 40 mil',v:2},{t:'De R$ 40 mil a R$ 80 mil',v:3},{t:'Acima de R$ 80 mil',v:4}]},
@@ -1245,9 +1245,24 @@ function enviar(){
   var respostas = {}; CFG.qs.forEach(function(q){ if (q.ops) respostas[q.q] = textoDe(q.id); });
   var dados = {nome:S.nome.trim(), telefone:'55'+digitos(S.fone), icp:'Site', material:'site', qualificado:qualificado(), respostas:respostas, pagina:location.origin+location.pathname, origem:'site', plano:S.plano};
   if (!CFG.api.ativo) return new Promise(function(r){ setTimeout(function(){ r(false); }, 500); });
-  var ctl = window.AbortController ? new AbortController() : null, lim = setTimeout(function(){ if (ctl) ctl.abort(); }, 8000);
-  return fetch(CFG.api.url, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(dados), signal: ctl ? ctl.signal : undefined})
-    .then(function(r){ clearTimeout(lim); return r.ok; }).catch(function(){ clearTimeout(lim); return false; });
+  var API = CFG.api;
+  return enviarDados(dados);
+  /* Envia pro CRM; se o CRM não responder (fora do ar, erro 5xx), usa a reserva. ?teste=1 confere sem criar lead. */
+  function postar(url, dados, chave){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var limite = setTimeout(function(){ if (ctl) ctl.abort(); }, 8000);
+    var h = {'content-type':'application/json'}; if (chave) h['x-api-key'] = chave;
+    return fetch(url, {method:'POST', headers:h, body:JSON.stringify(dados), signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ clearTimeout(limite); return r.status; }).catch(function(){ clearTimeout(limite); return 0; });
+  }
+  function enviarDados(dados){
+    if (/[?&]teste=1/.test(location.search)) dados.teste = true;
+    return postar(API.url, dados, API.chave).then(function(s){
+      if (s >= 200 && s < 300) return true;
+      if (s === 400 || !API.reserva || dados.teste) return false;
+      return postar(API.reserva, dados).then(function(s2){ return s2 >= 200 && s2 < 300; });
+    });
+  }
 }
 function confete(){
   if (movRed) return;
